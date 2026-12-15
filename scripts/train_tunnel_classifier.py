@@ -15,15 +15,31 @@ import yaml
 
 
 class Samples(Dataset):
-    def __init__(self, paths): self.paths=paths
+    def __init__(self, paths, augment=False, r_max=150.0):
+        self.paths = paths
+        self.augment = augment
+        self.r_max = r_max
+        self.log_rmax = float(np.log(1.0 + r_max))
+
     def __len__(self): return len(self.paths)
-    def __getitem__(self,idx):
+
+    def __getitem__(self, idx):
         with np.load(self.paths[idx]) as item:
-            image=item['image'].astype(np.float32)
-            label=float(item['label'])
-        if image.shape!=(2,32,256) or not np.isfinite(image).all():
+            image = item['image'].astype(np.float32).copy()
+            label = float(item['label'])
+        if image.shape != (2, 32, 256) or not np.isfinite(image).all():
             raise ValueError(f'Invalid image: {self.paths[idx]}')
-        return torch.from_numpy(image),torch.tensor([label],dtype=torch.float32)
+        if self.augment:
+            # Physically-grounded azimuth circular shift + range-scale augmentation
+            shift = random.randint(0, image.shape[2] - 1)
+            image = np.roll(image, shift, axis=2)
+            if random.random() < 0.8:
+                scale = random.uniform(0.65, 1.85)
+                occ = image[1] > 0.5
+                r = np.expm1(image[0][occ] * self.log_rmax)
+                r_scaled = np.clip(r * scale, 0.0, self.r_max)
+                image[0][occ] = np.log1p(r_scaled) / self.log_rmax
+        return torch.from_numpy(image), torch.tensor([label], dtype=torch.float32)
 
 
 class Classifier(nn.Module):
@@ -91,8 +107,11 @@ def main():
     parser.add_argument('--export-only',action='store_true')
     args=parser.parse_args()
     if args.epochs<1 or args.batch<1:parser.error('epochs and batch must be positive')
-    cfg=yaml.safe_load((args.workspace/'src/COIN-BIEVR_tunnel/config/params.yaml').read_text())['tunnel_classifier']
-    root=args.dataset_dir or Path(cfg['dataset_dir'])
+    if args.dataset_dir is not None:
+        root = args.dataset_dir
+    else:
+        cfg = yaml.safe_load((args.workspace/'src/coin_bievr_tunnel/config/params.yaml').read_text())['tunnel_classifier']
+        root = Path(cfg['dataset_dir'])
     with (root/'manifest.csv').open(newline='') as f:rows=list(csv.DictReader(f))
     train_rows=[r for r in rows if r['split']=='train'];val_rows=[r for r in rows if r['split']=='val']
     train=[root/r['file'] for r in train_rows];val=[root/r['file'] for r in val_rows]
@@ -106,8 +125,8 @@ def main():
     print(f'Training device: {device}; train={len(train)} val={len(val)}; class-balanced sampling',flush=True)
     model=Classifier().to(device)
     weights=[1.0/counts[int(r['label'])] for r in train_rows]
-    loader=DataLoader(Samples(train),batch_size=args.batch,sampler=WeightedRandomSampler(weights,len(train),replacement=True),num_workers=0)
-    val_loader=DataLoader(Samples(val),batch_size=args.batch,num_workers=0)
+    loader=DataLoader(Samples(train,augment=True),batch_size=args.batch,sampler=WeightedRandomSampler(weights,len(train),replacement=True),num_workers=0)
+    val_loader=DataLoader(Samples(val,augment=False),batch_size=args.batch,num_workers=0)
     best=float('inf');stale=0;best_epoch=0;completed=0;start=time.monotonic()
     if not args.export_only:
         optimizer=torch.optim.AdamW(model.parameters(),lr=1e-3,weight_decay=1e-4)
