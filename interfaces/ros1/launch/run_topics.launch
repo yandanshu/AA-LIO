@@ -1,0 +1,15 @@
+<launch>
+  <arg name="sensor_config"/>
+  <arg name="params" default="params"/>
+  <arg name="rviz" default="false"/>
+  <arg name="rviz_config" default="$(find aa_lio_ros)/rviz/config.rviz"/>
+
+  <node pkg="aa_lio_ros" type="process_topics" name="aa_lio_topics_node" output="screen"
+        args="$(eval '--sensor_config_file ' + (arg('sensor_config') if arg('sensor_config').startswith('/') else find('aa_lio_ros') + '/../../config/sensor_configs/' + arg('sensor_config') + '.yaml') + ' --params_file ' + (arg('params') if arg('params').startswith('/') else find('aa_lio_ros') + '/../../config/' + arg('params') + '.yaml'))">
+  </node>
+
+  <group if="$(arg rviz)">
+    <node pkg="aa_lio_ros" type="axial_residual_plot.py" name="axial_residual_plot" output="screen"/>
+    <node launch-prefix="nice" pkg="rviz" type="rviz" name="rviz" args="-d $(arg rviz_config)"/>
+  </group>
+</launch>

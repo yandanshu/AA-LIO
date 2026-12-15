@@ -1,0 +1,27 @@
+# GEODE Urban_Tunnel 01/02/03: processed 16-beam Velodyne PointCloud2.
+# Geometry, topic names and T_IMU_LIDAR from the local BIEVR-LIO alpha profile.
+# The first processed scan was checked: 16 rings, +/-15 degree elevation,
+# full 360 degree azimuth, nonconstant float32 intensity in [1, 255].
+topics:
+  pointcloud: "/velodyne_points"
+  imu: "/imu/data"
+
+calibration: # p_imu = R * p_lidar + t
+  translation: [0.010965, -0.086864, 0.060426]
+  rotation: [0.9989892, 0.0444870, -0.0064406,
+             -0.0446353, 0.9986885, -0.0250789,
+             0.0053164, 0.0253410, 0.9996647]
+
+lidar:
+  min_range_m: 2.0
+  max_range_m: 100.0
+
+# Spherical intensity projection; processed clouds are unorganized, so the
+# Ouster pixel lookup is inapplicable. Match the repository's VLP-16 settings.
+intensity:
+  image_width: 1800
+  image_height: 16
+  fov_up_deg: 16
+  fov_down_deg: -16
+  scale: 1.0
+  window: [73, 3]

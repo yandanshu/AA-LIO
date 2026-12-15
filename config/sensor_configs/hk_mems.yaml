@@ -1,0 +1,25 @@
+# HK_MEMS Robosense M1 + Xsens IMU.
+# Derived from T_Ouster_M1 and T_Ouster_Xsens in the dataset calibration:
+# T_Xsens_M1 = inverse(T_Ouster_Xsens) * T_Ouster_M1.
+# p_imu = R * p_lidar + t; rotations projected to SO(3) after source rounding.
+topics:
+  pointcloud: /rslidar_points
+  imu: /imu/data
+calibration:
+  translation: [-0.08284573, -0.00267480, -0.04817182]
+  rotation: [0.99982707, -0.00993055, -0.01572281,
+             0.00995215,  0.99994964,  0.00129569,
+             0.01570916, -0.00145194,  0.99987555]
+lidar:
+  min_range_m: 3.0
+  max_range_m: 150.0
+
+# M1 clouds are unorganized; project their measured ~124 x 24 degree FOV
+# to a spherical intensity image (the image width represents all 360 degrees).
+intensity:
+  image_width: 1800
+  image_height: 80
+  fov_up_deg: 13.0
+  fov_down_deg: -15.0
+  scale: 1.0
+  window: [73, 7]

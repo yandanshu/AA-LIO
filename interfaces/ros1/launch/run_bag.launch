@@ -1,0 +1,36 @@
+<launch>
+  <arg name="sensor_config"/>
+  <arg name="params" default="params"/>
+  <arg name="rviz" default="false"/>
+  <arg name="rosbag"/>
+  <arg name="trajectory_path" default=""/>
+  <arg name="node_launch_prefix" default=""/>
+  <arg name="sample_export" default="false"/>
+  <arg name="sample_output_dir" default=""/>
+  <arg name="sample_dataset" default=""/>
+  <arg name="sample_sequence" default=""/>
+  <arg name="keep_alive" default="true"/>
+  <arg name="tunnel_profile" default=""/>
+  <arg name="keyboard_pause" default="true"/>
+  <arg name="image_topic" default="/left_camera/compressed"/>
+  <arg name="rviz_config" default="$(find aa_lio_ros)/rviz/config.rviz"/>
+
+  <param name="/use_sim_time" value="false"/>
+
+  <node pkg="aa_lio_ros" type="process_bag" name="aa_lio_bag_node" output="screen" required="true" launch-prefix="$(arg node_launch_prefix)"
+        args="$(eval '--sensor_config_file ' + (arg('sensor_config') if arg('sensor_config').startswith('/') else find('aa_lio_ros') + '/../../config/sensor_configs/' + arg('sensor_config') + '.yaml') + ' --params_file ' + (arg('params') if arg('params').startswith('/') else find('aa_lio_ros') + '/../../config/' + arg('params') + '.yaml') + ' --bag ' + arg('rosbag'))">
+    <param name="trajectory_path" value="$(arg trajectory_path)"/>
+    <param name="sample_export" value="$(arg sample_export)"/>
+    <param name="sample_output_dir" value="$(arg sample_output_dir)"/>
+    <param name="sample_dataset" value="$(arg sample_dataset)"/>
+    <param name="sample_sequence" value="$(arg sample_sequence)" type="str"/>
+    <param name="keep_alive" value="$(arg keep_alive)"/>
+    <param name="keyboard_pause" value="$(arg keyboard_pause)"/>
+    <param name="image_topic" value="$(arg image_topic)"/>
+  </node>
+
+  <group if="$(arg rviz)">
+    <node pkg="aa_lio_ros" type="axial_residual_plot.py" name="axial_residual_plot" output="screen"/>
+    <node launch-prefix="nice" pkg="rviz" type="rviz" name="rviz" args="-d $(arg rviz_config)"/>
+  </group>
+</launch>

@@ -1,0 +1,52 @@
+<launch>
+  <!-- HK-MEMS Tunnel dataset (RoboSense M1 + Xsens MTi-30) -->
+  <arg name="sequence" default="et1"/>
+  <arg name="data_root" default="/path/to/HK_MEMS/bag/raw"/>
+  <arg name="raw_bag" default="$(eval arg('data_root') + '/' + {
+    'et1': 'ET1_eastern_tunnel_north2_2024-01-30-17-21-09_compressed.bag',
+    'et2': 'ET2_eastern_tunnel_south3_2024-01-30-16-51-24_compressed.bag',
+    'et3': 'ET3_eastern_tunnel_north_3_2024-06-13-17-36-49_compressed.bag',
+    'et4': 'ET4_eastern_tunnel_south4_2024-06-13-17-05-39_compressed.bag',
+    'ht1': 'HT1_harbour_tunnel_north1_2023-02-16-15-11-08_compressed.bag',
+    'ht2': 'HT2_harbour_tunnel_south1_2023-02-16-15-45-57_compressed.bag',
+    'ht3': 'HT3_harbour_tunnel_south2_2024-06-13-18-03-54_compressed.bag',
+    'wt1': 'WT1_western_tunnel_north2_2024-01-30-15-02-21_compressed.bag',
+    'wt2': 'WT2_western_tunnel_south1_2024-01-09-20-31-52_compressed.bag',
+    'wt3': 'WT3_western_tunnel_north_3_no_camera_2024-06-13-15-23-55_compressed.bag',
+    'at1': 'AT1_aberdeen_tunnel_2024-01-30-16-08-03_compressed.bag',
+    'ct1': 'CT1_central_bypass1_2024-01-11-17-06_compressed.bag',
+    'ct2': 'CT2_central_bypass2_2024-01-25-15-58-08_compressed.bag',
+    'ct3': 'CT3_central_bypass3_2024-06-13-16-24-54_compressed.bag'
+  }.get(arg('sequence').lower(), arg('sequence').upper() + '_compressed.bag'))"/>
+  <arg name="rosbag" default="$(arg raw_bag)"/>
+  <arg name="sensor_config" default="hk_mems"/>
+  <arg name="params" default="params"/>
+  <arg name="rviz" default="true"/>
+  <arg name="keep_alive" default="true"/>
+  <arg name="keyboard_pause" default="true"/>
+  <arg name="image_topic" default="$(eval '/stereo_publisher/left/image/compressed' if arg('sequence').lower() in ['ht1', 'ht2'] else ('none' if arg('sequence').lower() == 'wt3' else '/camera/color/image_raw/compressed'))"/>
+  <arg name="decompress_image" default="$(arg rviz)"/>
+  <arg name="trajectory_path" default=""/>
+
+  <group>
+    <remap from="/camera/color/image_raw" to="$(eval arg('image_topic')[:-11] if arg('image_topic').endswith('/compressed') else '/camera/color/image_raw')"/>
+    <remap from="/camera/color/image_raw/compressed" to="$(arg image_topic)"/>
+    <include file="$(find aa_lio_ros)/launch/run_bag.launch">
+      <arg name="rosbag" value="$(arg rosbag)"/>
+      <arg name="sensor_config" value="$(arg sensor_config)"/>
+      <arg name="params" value="$(arg params)"/>
+      <arg name="rviz" value="$(arg rviz)"/>
+      <arg name="keep_alive" value="$(arg keep_alive)"/>
+      <arg name="keyboard_pause" value="$(arg keyboard_pause)"/>
+      <arg name="image_topic" value="$(arg image_topic)"/>
+      <arg name="trajectory_path" value="$(arg trajectory_path)"/>
+      <arg name="rviz_config" value="$(find aa_lio_ros)/rviz/hk_mems.rviz"/>
+    </include>
+  </group>
+
+  <node if="$(arg decompress_image)" pkg="image_transport" type="republish"
+        name="hk_mems_image_decompress" output="screen" args="compressed raw">
+    <remap from="in/compressed" to="$(arg image_topic)"/>
+    <remap from="out" to="/camera/color/image_raw"/>
+  </node>
+</launch>

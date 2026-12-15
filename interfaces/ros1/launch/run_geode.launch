@@ -1,0 +1,26 @@
+<launch>
+  <!-- GEODE Urban Tunnel dataset (Velodyne VLP-16 + Xsens MTi-30) -->
+  <arg name="sequence" default="01"/>
+  <arg name="data_root" default="/path/to/GEODE/Urban_tunnel"/>
+  <arg name="rosbag" default="$(eval arg('data_root') + '/Urban_Tunnel%02d.bag' % int(arg('sequence')))"/>
+  <arg name="sensor_config" default="alpha"/>
+  <arg name="params" default="params"/>
+  <arg name="rviz" default="true"/>
+  <arg name="keep_alive" default="true"/>
+  <arg name="keyboard_pause" default="true"/>
+  <arg name="image_topic" default="/left_camera/compressed"/>
+  <arg name="rviz_config" default="$(find aa_lio_ros)/rviz/geode.rviz"/>
+  <arg name="trajectory_path" default=""/>
+
+  <include file="$(find aa_lio_ros)/launch/run_bag.launch">
+    <arg name="rosbag" value="$(arg rosbag)"/>
+    <arg name="sensor_config" value="$(arg sensor_config)"/>
+    <arg name="params" value="$(arg params)"/>
+    <arg name="rviz" value="$(arg rviz)"/>
+    <arg name="keep_alive" value="$(arg keep_alive)"/>
+    <arg name="keyboard_pause" value="$(arg keyboard_pause)"/>
+    <arg name="image_topic" value="$(arg image_topic)"/>
+    <arg name="rviz_config" value="$(arg rviz_config)"/>
+    <arg name="trajectory_path" value="$(arg trajectory_path)"/>
+  </include>
+</launch>
