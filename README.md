@@ -17,7 +17,7 @@ https://github.com/user-attachments/assets/8868a46e-1643-4ab8-aa48-d69f744a8a76
 Built upon the bump-image-enhanced voxel map and intensity extension of [BIEVR-LIO](https://arxiv.org/abs/2604.14421) / COIN-BIEVR, AA-LIO automatically activates an axis-aware tunnel branch upon entering a tunnel:
 
 1. **Online Tunnel Determination**: Lightweight 4-layer CNN on dual-channel $32 \times 256$ spherical range images with a hysteresis state machine.
-2. **Local Circular-Arc Tunnel Axis Estimation**: Estimates a 2-DoF circular-arc axis $(\hat{\phi}, \hat{\rho})$ in a trajectory-derived local slope plane using Huber-robust nonlinear least squares.
+2. **Local Circular-Arc Tunnel Axis Estimation**: Estimates a 2-DoF circular-arc axis $(\hat{\phi}, \hat{\kappa})$ in a trajectory-derived local slope plane using Huber-robust nonlinear least squares.
 3. **Curved Cross-Section Dynamic Point Filtering**: Projects each scan along the estimated circular-arc axis onto a $128 \times 256$ ($0.1\text{ m}$) cross-section grid and removes dynamic traffic in a single scan via lightweight YOLO26 segmentation (`models/cross_section_seg.onnx`).
 4. **Axial-Aware Grouped Weight Normalization**: Separates static geometric residuals into axial and non-axial groups relative to the local tunnel axis and normalizes both groups to equal total weight.
 5. **4-DoF Gravity-Preserving Tightly-Coupled State Estimation**: Projects linearized LiDAR Gaussian-Newton factors onto the 4-DoF yaw + 3D translation subspace orthogonal to local roll/pitch inside an iSAM2 factor graph, suppressing long-range altitude drift.
