@@ -4,6 +4,12 @@ Official implementation of **AA-LIO**, a real-time, pure-CPU LiDAR-Inertial Odom
 
 
 
+
+https://github.com/user-attachments/assets/43cf4dc5-7441-42d0-8003-65cab15f1a47
+
+
+
+
 <!-- <p align="center">
   <img src="docs/Fig_qualitative.png" width="52%" alt="Qualitative illustration of AA-LIO"/>
 </p> -->
