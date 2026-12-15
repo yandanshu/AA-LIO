@@ -2,9 +2,11 @@
 
 Official implementation of **AA-LIO**, a real-time, pure-CPU LiDAR-Inertial Odometry system tailored for high-speed, geometrically degenerate, and traffic-dense road tunnels.
 
-<p align="center">
+
+
+<!-- <p align="center">
   <img src="docs/Fig_qualitative.png" width="52%" alt="Qualitative illustration of AA-LIO"/>
-</p>
+</p> -->
 
 ## System Overview
 
