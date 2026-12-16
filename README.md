@@ -20,10 +20,27 @@ Built upon the bump-image-enhanced voxel map and intensity extension of [BIEVR-L
 2. **Local Circular-Arc Tunnel Axis Estimation**: Estimates a 2-DoF circular-arc axis $(\hat{\phi}, \hat{\kappa})$ in a trajectory-derived local slope plane using Huber-robust nonlinear least squares.
 3. **Curved Cross-Section Dynamic Point Filtering**: Projects each scan along the estimated circular-arc axis onto a $128 \times 256$ ($0.1\text{ m}$) cross-section grid and removes dynamic traffic in a single scan via lightweight YOLO26 segmentation (`models/cross_section_seg.onnx`).
 4. **Axial-Aware Grouped Weight Normalization**: Separates static geometric residuals into axial and non-axial groups relative to the local tunnel axis and normalizes both groups to equal total weight.
-5. **4-DoF Gravity-Preserving Tightly-Coupled State Estimation**: Projects linearized LiDAR Gaussian-Newton factors onto the 4-DoF yaw + 3D translation subspace orthogonal to local roll/pitch inside an iSAM2 factor graph, suppressing long-range altitude drift.
+5. **4-DoF Gravity-Preserving Tightly-Coupled State Estimation**: Projects linearized LiDAR Gauss-Newton factors onto the 4-DoF yaw + 3D translation subspace orthogonal to local roll/pitch inside an iSAM2 factor graph, suppressing long-range altitude drift.
 
 <p align="center">
   <img src="docs/Fig1_pipeline.png" width="70%" alt="AA-LIO system pipeline"/>
+</p>
+<p align="center">
+  <img src="docs/Fig_axis_geometry.png" width="52%" alt="Swept-tunnel geometry and local axis estimation"/>
+</p>
+
+## Benchmark Highlights
+
+Evaluated against **9 state-of-the-art LIO/SLAM baselines** across **17 real-world road tunnel sequences** (3 GEODE Urban Tunnel + 14 HK-MEMS Tunnel), AA-LIO achieves the highest accuracy on every sequence with zero divergence while running strictly on CPU:
+
+| Dataset | Metric | AA-LIO (Ours) | Pure-CPU Runtime |
+| :--- | :--- | :---: | :---: |
+| **GEODE** (3 seqs, VLP-16) | 3D APE / Altitude RMSE | **20.27–70.70 m** / **1.38–1.80 m** | **9.25 ms / frame** |
+| **HK-MEMS** (14 seqs, M1 MEMS) | Mean 2D APE / Altitude RMSE | **24.28 m** (4.41–73.44 m) / **4.35–21.98 m** | **17.62 ms / frame** |
+| **Cross-Tunnel** (8 unseen tunnels) | Det. Acc. / Dynamic Seg. mIoU | **94.92%** / **94.71%** | — |
+
+<p align="center">
+  <img src="docs/Fig_baseline_comparison.png" width="90%" alt="2D trajectory and altitude comparison against baselines"/>
 </p>
 
 ## Repository Structure
