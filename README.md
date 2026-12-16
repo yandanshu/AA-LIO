@@ -26,7 +26,7 @@ Built upon the bump-image-enhanced voxel map and intensity extension of [BIEVR-L
   <img src="docs/Fig1_pipeline.png" width="70%" alt="AA-LIO system pipeline"/>
 </p>
 <p align="center">
-  <img src="docs/Fig_axis_geometry.png" width="52%" alt="Swept-tunnel geometry and local axis estimation"/>
+  <img src="docs/Fig_axis_geometry.png" width="72%" alt="Swept-tunnel geometry and local axis estimation"/>
 </p>
 
 ## Benchmark Highlights
