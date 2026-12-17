@@ -42,7 +42,7 @@ Pipeline::Pipeline(const Config& config) : config_(config) {
     }
   }
 
-  dashboard_.title = config_.intensity.enabled ? "COIN-BIEVR-LIORF" : "BIEVR-LIORF";
+  dashboard_.title = "AA-LIO";
 
   if (!config_.log_path.empty()) {
     const auto parent = std::filesystem::path(config_.log_path).parent_path();
