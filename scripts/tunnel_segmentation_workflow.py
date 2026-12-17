@@ -47,28 +47,28 @@ def update_model_path(params,model,run):
     (run/'configs/params_after_model_update.yaml').write_text(new)
 
 def write_report(run,report):
-    lines=['# 隧道截面分割训练报告','',f"状态：{report['status']}",f"开始：{report['started_at']}",f"结束：{report['finished_at']}",f"总耗时：{report['duration_s']:.1f} 秒",'输入：占据栅格、强度、y，float32 [1,3,128,256]。','']
+    lines=['# Cross-Section Segmentation Training Report','',f"Status: {report['status']}",f"Started: {report['started_at']}",f"Finished: {report['finished_at']}",f"Duration: {report['duration_s']:.1f} s",'Input: occupancy, reflectivity, vertical coordinate, float32 [1,3,128,256].','']
     data=report.get('dataset')
     if data:
-        lines+=['## 数据划分','', '验证 bag：'+', '.join(data['validation_sequences']), '全部 COCO 前景类别合并为 target；无占据像素忽略。','', '| 划分 | 样本 | 目标像素 | 背景像素 |','|---|---:|---:|---:|']
+        lines+=['## Dataset Split','', 'Validation bags: '+', '.join(data['validation_sequences']), 'All foreground classes merged into target; unoccupied pixels ignored.','', '| Split | Samples | Target Pixels | Background Pixels |','|---|---:|---:|---:|']
         for name,v in data['split_counts'].items():lines.append(f"| {name} | {v['samples']} | {v['target_pixels']} | {v['background_pixels']} |")
-        lines+=['','| Bag | 划分 | 样本 | 目标像素 |','|---|---|---:|---:|']
+        lines+=['','| Bag | Split | Samples | Target Pixels |','|---|---|---:|---:|']
         for v in data['bags']:lines.append(f"| {v['bag']} | {v['split']} | {v['samples']} | {v['target_pixels']} |")
     train=report.get('training')
     if train:
-        lines+=['','## 训练','',f"模型：{train['model']}；设备：{train['device']}；最佳轮次：{train['best_epoch']}；实际轮次：{train['epochs_completed']}/{train['max_epochs']}；batch：{train['batch']}",f"最佳模型选择依据：{train['best_criterion']}；训练耗时：{train['duration_s']:.1f} 秒。",f"损失：{train['loss']}。",'保持原始网格尺寸和通道顺序，无 RGB 通道转换或图像增强。']
+        lines+=['','## Training','',f"Model: {train['model']}; device: {train['device']}; best epoch: {train['best_epoch']}; epochs: {train['epochs_completed']}/{train['max_epochs']}; batch: {train['batch']}",f"Selection criterion: {train['best_criterion']}; training time: {train['duration_s']:.1f} s.",f"Loss: {train['loss']}.",'Preserves native grid resolution and channel order without RGB conversion or image augmentation.']
     metrics=report.get('metrics')
     if metrics:
-        lines+=['','## 最佳模型验证结果','', '仅统计占据像素；目标类别为正类，二分类阈值为 logit > 0。','']
-        for key,title in [('target_iou','目标 IoU'),('background_iou','背景 IoU'),('mean_iou','mIoU'),('accuracy','像素准确率'),('precision','精确率'),('recall','召回率'),('f1','F1')]:lines.append(f"- {title}：{metrics[key]:.6f}")
-        lines+=['','| 真实/预测 | 背景 | 目标 |','|---|---:|---:|',f"| 背景 | {metrics['tn']} | {metrics['fp']} |",f"| 目标 | {metrics['fn']} | {metrics['tp']} |"]
+        lines+=['','## Best Model Validation Results','', 'Evaluated on occupied pixels only; positive = dynamic target (logit > 0).','']
+        for key,title in [('target_iou','Target IoU'),('background_iou','Background IoU'),('mean_iou','mIoU'),('accuracy','Pixel accuracy'),('precision','Precision'),('recall','Recall'),('f1','F1')]:lines.append(f"- {title}: {metrics[key]:.6f}")
+        lines+=['','| GT / Pred | Background | Target |','|---|---:|---:|',f"| Background | {metrics['tn']} | {metrics['fp']} |",f"| Target | {metrics['fn']} | {metrics['tp']} |"]
     check=report.get('onnx_validation')
-    if check:lines+=['','## ONNX 验证','',f"通过：{check['passed']}；验证样本：{check['samples']}；PyTorch/ONNX 类别图一致率：{check['class_agreement']:.9%}；差异像素：{check['mismatched_pixels']}。",'输出：uint8 [1,128,256]；输入 images，输出 output0；opset 17。']
-    lines+=['',f"模型路径：{run/'weights/best.onnx'}",f"算法参数已更新：{report['params_updated']}；semantic.enabled 等其他参数保持原值。"]
-    if report.get('error'):lines+=['',f"失败阶段：{report['stage']}",f"错误：{report['error']}"]
-    if report.get('sha256'):lines.append('ONNX SHA256：'+report['sha256'])
+    if check:lines+=['','## ONNX Validation','',f"Passed: {check['passed']}; samples: {check['samples']}; PyTorch/ONNX agreement: {check['class_agreement']:.9%}; mismatched pixels: {check['mismatched_pixels']}.",'Output: uint8 [1,128,256]; input images, output output0; opset 17.']
+    lines+=['',f"Model path: {run/'weights/best.onnx'}",f"Config updated: {report['params_updated']}; other parameters unchanged."]
+    if report.get('error'):lines+=['',f"Failed stage: {report['stage']}",f"Error: {report['error']}"]
+    if report.get('sha256'):lines.append('ONNX SHA256: '+report['sha256'])
     text='\n'.join(lines)+'\n';(run/'report.md').write_text(text);(run/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
-    print('\n'+text,flush=True);print('报告：'+str(run/'report.md'),flush=True)
+    print('\n'+text,flush=True);print('Report: '+str(run/'report.md'),flush=True)
 
 def main():
     p=argparse.ArgumentParser()

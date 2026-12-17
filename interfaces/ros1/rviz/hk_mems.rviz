@@ -1,1012 +1,386 @@
 Panels:
-  - Class: rviz/Displays
-    Help Height: 138
-    Name: Displays
-    Property Tree Widget:
-      Expanded:
-        - /Global Options1
-        - /Accumulated Map1
-        - /Complete single-frame cloud (white)1
-        - /Registration samples - no geometric residual1
-        - /Cross-section foreground (preview)1
-        - /Scan non-axial features1
-        - /Semantic projection 3D window (#FFEAA7)1
-      Splitter Ratio: 0.5
-    Tree Height: 463
-  - Class: rviz/Selection
-    Name: Selection
-  - Class: rviz/Tool Properties
+- Class: rviz/Displays
+  Help Height: 138
+  Name: Displays
+  Property Tree Widget:
     Expanded:
-      - /2D Pose Estimate1
-      - /2D Nav Goal1
-      - /Publish Point1
-    Name: Tool Properties
-    Splitter Ratio: 0.5886790156364441
-  - Class: rviz/Views
-    Expanded:
-      - /Current View1
-    Name: Views
+    - /Global Options1
+    - /Accumulated Map1
+    - /Complete single-frame cloud (white)1
+    - /Registration samples - no geometric residual1
+    - /Cross-section foreground (preview)1
+    - /Scan non-axial features1
+    - /Semantic projection 3D window (#FFEAA7)1
     Splitter Ratio: 0.5
-  - Class: rviz/Time
-    Name: Time
-    SyncMode: 0
-    SyncSource: Image
+  Tree Height: 463
+- Class: rviz/Selection
+  Name: Selection
+- Class: rviz/Tool Properties
+  Expanded:
+  - /2D Pose Estimate1
+  - /2D Nav Goal1
+  - /Publish Point1
+  Name: Tool Properties
+  Splitter Ratio: 0.5886790156364441
+- Class: rviz/Views
+  Expanded:
+  - /Current View1
+  Name: Views
+  Splitter Ratio: 0.5
+- Class: rviz/Time
+  Name: Time
+  SyncMode: 0
+  SyncSource: Image
 Preferences:
   PromptSaveOnExit: true
 Toolbars:
   toolButtonStyle: 2
 Visualization Manager:
-  Class: ""
+  Class: ''
   Displays:
-    - Class: rviz/Image
-      Enabled: false
-      Image Topic: /bievr_lio/tunnel/axial_residual_plot
-      Max Value: 1
-      Median window: 5
-      Min Value: 0
-      Name: Axial residual count and ratio
-      Normalize Range: false
-      Queue Size: 1
-      Transport Hint: raw
-      Unreliable: false
-      Value: false
-    - Class: rviz/Image
-      Enabled: false
-      Image Topic: /bievr_lio/tunnel/semantic/mask
-      Max Value: 255
-      Median window: 5
-      Min Value: 0
-      Name: Network target mask (white=object)
-      Normalize Range: false
-      Queue Size: 1
-      Transport Hint: raw
-      Unreliable: false
-      Value: false
-    - Class: rviz/Image
-      Enabled: true
-      Image Topic: /bievr_lio/tunnel/classifier/input
-      Max Value: 1
-      Median window: 5
-      Min Value: 0
-      Name: Tunnel classifier input (G=log-range, B=occupancy)
-      Normalize Range: false
-      Queue Size: 1
-      Transport Hint: raw
-      Unreliable: false
-      Value: true
-    - Class: rviz/Image
-      Enabled: true
-      Image Topic: /bievr_lio/tunnel/semantic/input
-      Max Value: 1
-      Median window: 5
-      Min Value: 0
-      Name: Semantic network input (R=reflectivity, G=occupancy, B=vertical)
-      Normalize Range: false
-      Queue Size: 1
-      Transport Hint: raw
-      Unreliable: false
-      Value: true
-    - Class: rviz/Image
-      Enabled: true
-      Image Topic: /bievr_lio/tunnel/semantic/segmentation
-      Max Value: 1
-      Median window: 5
-      Min Value: 0
-      Name: Semantic segmentation (target=#FFC000, other=white)
-      Normalize Range: true
-      Queue Size: 1
-      Transport Hint: raw
-      Unreliable: false
-      Value: true
-    - Angle Tolerance: 0.10000000149011612
-      Class: rviz/Odometry
-      Covariance:
-        Orientation:
-          Alpha: 0.5
-          Color: 255; 255; 127
-          Color Style: Unique
-          Frame: Local
-          Offset: 1
-          Scale: 1
-          Value: false
-        Position:
-          Alpha: 0.30000001192092896
-          Color: 204; 51; 204
-          Scale: 1
-          Value: false
+  - Class: rviz/Image
+    Enabled: true
+    Image Topic: /bievr_lio/tunnel/classifier/input
+    Max Value: 1
+    Median window: 5
+    Min Value: 0
+    Name: Tunnel classifier input (G=log-range, B=occupancy)
+    Normalize Range: false
+    Queue Size: 1
+    Transport Hint: raw
+    Unreliable: false
+    Value: true
+  - Class: rviz/Image
+    Enabled: false
+    Image Topic: /bievr_lio/tunnel/semantic/input
+    Max Value: 1
+    Median window: 5
+    Min Value: 0
+    Name: Semantic network input (R=reflectivity, G=occupancy, B=vertical)
+    Normalize Range: false
+    Queue Size: 1
+    Transport Hint: raw
+    Unreliable: false
+    Value: false
+  - Class: rviz/Image
+    Enabled: true
+    Image Topic: /bievr_lio/tunnel/semantic/segmentation
+    Max Value: 1
+    Median window: 5
+    Min Value: 0
+    Name: Semantic segmentation (target=#FFC000, other=white)
+    Normalize Range: true
+    Queue Size: 1
+    Transport Hint: raw
+    Unreliable: false
+    Value: true
+  - Angle Tolerance: 0.10000000149011612
+    Class: rviz/Odometry
+    Covariance:
+      Orientation:
+        Alpha: 0.5
+        Color: 255; 255; 127
+        Color Style: Unique
+        Frame: Local
+        Offset: 1
+        Scale: 1
         Value: false
-      Enabled: false
-      Keep: 1
-      Name: Odometry
-      Position Tolerance: 0.10000000149011612
-      Queue Size: 10
-      Shape:
-        Alpha: 1
-        Axes Length: 2
-        Axes Radius: 0.20000000298023224
-        Color: 255; 25; 0
-        Head Length: 0.30000001192092896
-        Head Radius: 0.10000000149011612
-        Shaft Length: 1
-        Shaft Radius: 0.05000000074505806
-        Value: Axes
-      Topic: /bievr_lio/odom
-      Unreliable: false
-      Value: false
-    - Alpha: 0.10000000149011612
-      Autocompute Intensity Bounds: true
-      Autocompute Value Bounds:
-        Max Value: 10
-        Min Value: -10
+      Position:
+        Alpha: 0.30000001192092896
+        Color: 204; 51; 204
+        Scale: 1
         Value: false
-      Axis: Z
-      Channel Name: intensity
-      Class: rviz/PointCloud2
-      Color: 255; 255; 255
-      Color Transformer: Intensity
-      Decay Time: 0
-      Enabled: false
-      Invert Rainbow: false
-      Max Color: 255; 255; 255
-      Min Color: 0; 0; 0
-      Name: Accumulated Map
-      Position Transformer: XYZ
-      Queue Size: 7
-      Selectable: true
-      Size (Pixels): 1
-      Size (m): 0.009999999776482582
-      Style: Points
-      Topic: /bievr_lio/points/registered
-      Unreliable: false
-      Use Fixed Frame: true
-      Use rainbow: true
       Value: false
-    - Alpha: 1
-      Autocompute Intensity Bounds: true
-      Autocompute Value Bounds:
-        Max Value: 10
-        Min Value: -10
-        Value: true
-      Axis: Z
-      Channel Name: intensity
-      Class: rviz/PointCloud2
-      Color: 186; 189; 182
-      Color Transformer: FlatColor
-      Decay Time: 0
-      Enabled: true
-      Invert Rainbow: false
-      Max Color: 255; 255; 255
-      Min Color: 0; 0; 0
-      Name: Complete single-frame cloud (white)
-      Position Transformer: XYZ
-      Queue Size: 1
-      Selectable: false
-      Size (Pixels): 1
-      Size (m): 0.009999999776482582
-      Style: Points
-      Topic: /bievr_lio/points/full_scan
-      Unreliable: false
-      Use Fixed Frame: true
-      Use rainbow: true
-      Value: true
-    - Alpha: 1
-      Autocompute Intensity Bounds: true
-      Autocompute Value Bounds:
-        Max Value: 10
-        Min Value: -10
-        Value: false
-      Axis: Z
-      Channel Name: intensity
-      Class: rviz/PointCloud2
-      Color: 115; 210; 22
-      Color Transformer: FlatColor
-      Decay Time: 0
-      Enabled: false
-      Invert Rainbow: false
-      Max Color: 255; 255; 255
-      Min Color: 0; 0; 0
-      Name: Low-Res Samples
-      Position Transformer: XYZ
-      Queue Size: 10
-      Selectable: true
-      Size (Pixels): 2
-      Size (m): 0.009999999776482582
-      Style: Points
-      Topic: /bievr_lio/points/coarse
-      Unreliable: false
-      Use Fixed Frame: true
-      Use rainbow: true
+    Enabled: false
+    Keep: 1
+    Name: Odometry
+    Position Tolerance: 0.10000000149011612
+    Queue Size: 10
+    Shape:
+      Alpha: 1
+      Axes Length: 2
+      Axes Radius: 0.20000000298023224
+      Color: 255; 25; 0
+      Head Length: 0.30000001192092896
+      Head Radius: 0.10000000149011612
+      Shaft Length: 1
+      Shaft Radius: 0.05000000074505806
+      Value: Axes
+    Topic: /bievr_lio/odom
+    Unreliable: false
+    Value: false
+  - Alpha: 0.10000000149011612
+    Autocompute Intensity Bounds: true
+    Autocompute Value Bounds:
+      Max Value: 10
+      Min Value: -10
       Value: false
-    - Alpha: 1
-      Autocompute Intensity Bounds: true
-      Autocompute Value Bounds:
-        Max Value: 10
-        Min Value: -10
-        Value: true
-      Axis: Z
-      Channel Name: intensity
-      Class: rviz/PointCloud2
-      Color: 255; 0; 0
-      Color Transformer: FlatColor
-      Decay Time: 0
-      Enabled: true
-      Invert Rainbow: false
-      Max Color: 255; 255; 255
-      Min Color: 0; 0; 0
-      Name: Registration samples - axial residual
-      Position Transformer: XYZ
-      Queue Size: 1
-      Selectable: false
-      Size (Pixels): 5
-      Size (m): 0.009999999776482582
-      Style: Points
-      Topic: /bievr_lio/points/filtered_axial
-      Unreliable: false
-      Use Fixed Frame: true
-      Use rainbow: true
+    Axis: Z
+    Channel Name: intensity
+    Class: rviz/PointCloud2
+    Color: 255; 255; 255
+    Color Transformer: Intensity
+    Decay Time: 0
+    Enabled: false
+    Invert Rainbow: false
+    Max Color: 255; 255; 255
+    Min Color: 0; 0; 0
+    Name: Accumulated Map
+    Position Transformer: XYZ
+    Queue Size: 7
+    Selectable: true
+    Size (Pixels): 1
+    Size (m): 0.009999999776482582
+    Style: Points
+    Topic: /bievr_lio/points/registered
+    Unreliable: false
+    Use Fixed Frame: true
+    Use rainbow: true
+    Value: false
+  - Alpha: 1
+    Autocompute Intensity Bounds: true
+    Autocompute Value Bounds:
+      Max Value: 10
+      Min Value: -10
       Value: true
-    - Alpha: 1
-      Autocompute Intensity Bounds: true
-      Autocompute Value Bounds:
-        Max Value: 10
-        Min Value: -10
-        Value: true
-      Axis: Z
-      Channel Name: intensity
-      Class: rviz/PointCloud2
-      Color: 255; 234; 167
-      Color Transformer: FlatColor
-      Decay Time: 0
-      Enabled: false
-      Invert Rainbow: false
-      Max Color: 255; 255; 255
-      Min Color: 0; 0; 0
-      Name: Cross-section points (#FFEAA7)
-      Position Transformer: XYZ
-      Queue Size: 1
-      Selectable: false
-      Size (Pixels): 4
-      Size (m): 0.009999999776482582
-      Style: Points
-      Topic: /bievr_lio/tunnel/semantic/projection_points
-      Unreliable: false
-      Use Fixed Frame: true
-      Use rainbow: true
-      Value: false
-    - Alpha: 1
-      Autocompute Intensity Bounds: true
-      Autocompute Value Bounds:
-        Max Value: 10
-        Min Value: -10
-        Value: true
-      Axis: Z
-      Channel Name: intensity
-      Class: rviz/PointCloud2
-      Color: 0; 80; 255
-      Color Transformer: FlatColor
-      Decay Time: 0
-      Enabled: true
-      Invert Rainbow: false
-      Max Color: 255; 255; 255
-      Min Color: 0; 0; 0
-      Name: Registration samples - nonaxial residual
-      Position Transformer: XYZ
-      Queue Size: 1
-      Selectable: false
-      Size (Pixels): 3
-      Size (m): 0.009999999776482582
-      Style: Points
-      Topic: /bievr_lio/points/filtered_nonaxial
-      Unreliable: false
-      Use Fixed Frame: true
-      Use rainbow: true
+    Axis: Z
+    Channel Name: intensity
+    Class: rviz/PointCloud2
+    Color: 186; 189; 182
+    Color Transformer: FlatColor
+    Decay Time: 0
+    Enabled: true
+    Invert Rainbow: false
+    Max Color: 255; 255; 255
+    Min Color: 0; 0; 0
+    Name: Complete single-frame cloud (white)
+    Position Transformer: XYZ
+    Queue Size: 1
+    Selectable: false
+    Size (Pixels): 1
+    Size (m): 0.009999999776482582
+    Style: Points
+    Topic: /bievr_lio/points/full_scan
+    Unreliable: false
+    Use Fixed Frame: true
+    Use rainbow: true
+    Value: true
+  - Alpha: 1
+    Autocompute Intensity Bounds: true
+    Autocompute Value Bounds:
+      Max Value: 10
+      Min Value: -10
       Value: true
-    - Alpha: 1
-      Autocompute Intensity Bounds: true
-      Autocompute Value Bounds:
-        Max Value: 10
-        Min Value: -10
-        Value: true
-      Axis: Z
-      Channel Name: intensity
-      Class: rviz/PointCloud2
-      Color: 150; 150; 150
-      Color Transformer: FlatColor
-      Decay Time: 0
-      Enabled: true
-      Invert Rainbow: false
-      Max Color: 255; 255; 255
-      Min Color: 0; 0; 0
-      Name: Registration samples - no geometric residual
-      Position Transformer: XYZ
-      Queue Size: 1
-      Selectable: false
-      Size (Pixels): 3
-      Size (m): 0.009999999776482582
-      Style: Points
-      Topic: /bievr_lio/points/filtered_invalid
-      Unreliable: false
-      Use Fixed Frame: true
-      Use rainbow: true
+    Axis: Z
+    Channel Name: intensity
+    Class: rviz/PointCloud2
+    Color: 255; 0; 0
+    Color Transformer: FlatColor
+    Decay Time: 0
+    Enabled: true
+    Invert Rainbow: false
+    Max Color: 255; 255; 255
+    Min Color: 0; 0; 0
+    Name: Registration samples - axial residual
+    Position Transformer: XYZ
+    Queue Size: 1
+    Selectable: false
+    Size (Pixels): 5
+    Size (m): 0.009999999776482582
+    Style: Points
+    Topic: /bievr_lio/points/filtered_axial
+    Unreliable: false
+    Use Fixed Frame: true
+    Use rainbow: true
+    Value: true
+  - Alpha: 1
+    Autocompute Intensity Bounds: true
+    Autocompute Value Bounds:
+      Max Value: 10
+      Min Value: -10
       Value: true
-    - Class: rviz/Image
-      Enabled: true
-      Image Topic: /camera/color/image_raw
-      Max Value: 1
-      Median window: 5
-      Min Value: 0
-      Name: Image
-      Normalize Range: true
-      Queue Size: 2
-      Transport Hint: compressed
-      Unreliable: false
+    Axis: Z
+    Channel Name: intensity
+    Class: rviz/PointCloud2
+    Color: 0; 80; 255
+    Color Transformer: FlatColor
+    Decay Time: 0
+    Enabled: true
+    Invert Rainbow: false
+    Max Color: 255; 255; 255
+    Min Color: 0; 0; 0
+    Name: Registration samples - nonaxial residual
+    Position Transformer: XYZ
+    Queue Size: 1
+    Selectable: false
+    Size (Pixels): 3
+    Size (m): 0.009999999776482582
+    Style: Points
+    Topic: /bievr_lio/points/filtered_nonaxial
+    Unreliable: false
+    Use Fixed Frame: true
+    Use rainbow: true
+    Value: true
+  - Alpha: 1
+    Autocompute Intensity Bounds: true
+    Autocompute Value Bounds:
+      Max Value: 10
+      Min Value: -10
       Value: true
-    - Alpha: 0.11999999731779099
-      Autocompute Intensity Bounds: true
-      Autocompute Value Bounds:
-        Max Value: 10
-        Min Value: -10
-        Value: true
-      Axis: Z
-      Channel Name: intensity
-      Class: rviz/PointCloud2
-      Color: 150; 150; 150
-      Color Transformer: FlatColor
-      Decay Time: 0
-      Enabled: false
-      Invert Rainbow: false
-      Max Color: 255; 255; 255
-      Min Color: 0; 0; 0
-      Name: CGS input points
-      Position Transformer: XYZ
-      Queue Size: 2
-      Selectable: false
-      Size (Pixels): 1
-      Size (m): 0.019999999552965164
-      Style: Points
-      Topic: /bievr_lio/tunnel/cylindrical_before
-      Unreliable: false
-      Use Fixed Frame: true
-      Use rainbow: true
-      Value: false
-    - Alpha: 1
-      Autocompute Intensity Bounds: true
-      Autocompute Value Bounds:
-        Max Value: 10
-        Min Value: -10
-        Value: false
-      Axis: Z
-      Channel Name: intensity
-      Class: rviz/PointCloud2
-      Color: 0; 255; 0
-      Color Transformer: FlatColor
-      Decay Time: 0
-      Enabled: false
-      Invert Rainbow: false
-      Max Color: 255; 255; 255
-      Min Color: 0; 0; 0
-      Name: CGS selected samples
-      Position Transformer: XYZ
-      Queue Size: 2
-      Selectable: false
-      Size (Pixels): 2
-      Size (m): 0.019999999552965164
-      Style: Points
-      Topic: /bievr_lio/tunnel/cylindrical_after
-      Unreliable: false
-      Use Fixed Frame: true
-      Use rainbow: true
-      Value: false
-    - Alpha: 1
-      Autocompute Intensity Bounds: true
-      Autocompute Value Bounds:
-        Max Value: 10
-        Min Value: -10
-        Value: true
-      Axis: Z
-      Channel Name: intensity
-      Class: rviz/PointCloud2
-      Color: 170; 60; 255
-      Color Transformer: FlatColor
-      Decay Time: 0
-      Enabled: false
-      Invert Rainbow: false
-      Max Color: 255; 255; 255
-      Min Color: 0; 0; 0
-      Name: Intensity weak direction 1
-      Position Transformer: XYZ
-      Queue Size: 2
-      Selectable: false
-      Size (Pixels): 3
-      Size (m): 0.019999999552965164
-      Style: Points
-      Topic: /bievr_lio/intensity/weak_direction_1
-      Unreliable: false
-      Use Fixed Frame: true
-      Use rainbow: true
-      Value: false
-    - Alpha: 1
-      Autocompute Intensity Bounds: true
-      Autocompute Value Bounds:
-        Max Value: 10
-        Min Value: -10
-        Value: true
-      Axis: Z
-      Channel Name: intensity
-      Class: rviz/PointCloud2
-      Color: 235; 155; 255
-      Color Transformer: FlatColor
-      Decay Time: 0
-      Enabled: false
-      Invert Rainbow: false
-      Max Color: 255; 255; 255
-      Min Color: 0; 0; 0
-      Name: Intensity weak direction 2
-      Position Transformer: XYZ
-      Queue Size: 2
-      Selectable: false
-      Size (Pixels): 3
-      Size (m): 0.019999999552965164
-      Style: Points
-      Topic: /bievr_lio/intensity/weak_direction_2
-      Unreliable: false
-      Use Fixed Frame: true
-      Use rainbow: true
-      Value: false
-    - Alpha: 1
-      Autocompute Intensity Bounds: true
-      Autocompute Value Bounds:
-        Max Value: 10
-        Min Value: -10
-        Value: true
-      Axis: Z
-      Channel Name: intensity
-      Class: rviz/PointCloud2
-      Color: 0; 176; 80
-      Color Transformer: FlatColor
-      Decay Time: 0
-      Enabled: true
-      Invert Rainbow: false
-      Max Color: 255; 255; 255
-      Min Color: 0; 0; 0
-      Name: Estimated tunnel axis
-      Position Transformer: XYZ
-      Queue Size: 2
-      Selectable: false
-      Size (Pixels): 4
-      Size (m): 0.019999999552965164
-      Style: Points
-      Topic: /bievr_lio/tunnel/estimated_axis
-      Unreliable: false
-      Use Fixed Frame: true
-      Use rainbow: true
+    Axis: Z
+    Channel Name: intensity
+    Class: rviz/PointCloud2
+    Color: 150; 150; 150
+    Color Transformer: FlatColor
+    Decay Time: 0
+    Enabled: true
+    Invert Rainbow: false
+    Max Color: 255; 255; 255
+    Min Color: 0; 0; 0
+    Name: Registration samples - no geometric residual
+    Position Transformer: XYZ
+    Queue Size: 1
+    Selectable: false
+    Size (Pixels): 3
+    Size (m): 0.009999999776482582
+    Style: Points
+    Topic: /bievr_lio/points/filtered_invalid
+    Unreliable: false
+    Use Fixed Frame: true
+    Use rainbow: true
+    Value: true
+  - Class: rviz/Image
+    Enabled: true
+    Image Topic: /camera/color/image_raw
+    Max Value: 1
+    Median window: 5
+    Min Value: 0
+    Name: Image
+    Normalize Range: true
+    Queue Size: 2
+    Transport Hint: compressed
+    Unreliable: false
+    Value: true
+  - Alpha: 1
+    Autocompute Intensity Bounds: true
+    Autocompute Value Bounds:
+      Max Value: 10
+      Min Value: -10
       Value: true
-    - Alpha: 1
-      Buffer Length: 1
-      Class: rviz/Path
-      Color: 128; 128; 128
-      Enabled: true
-      Head Diameter: 0.30000001192092896
-      Head Length: 0.20000000298023224
-      Length: 0.30000001192092896
-      Line Style: Lines
-      Line Width: 0.05000000074505806
-      Name: Estimated trajectory
-      Offset:
-        X: 0
-        Y: 0
-        Z: 0
-      Pose Color: 255; 85; 255
-      Pose Style: None
-      Queue Size: 10
-      Radius: 0.029999999329447746
-      Shaft Diameter: 0.10000000149011612
-      Shaft Length: 0.10000000149011612
-      Topic: /bievr_lio/path
-      Unreliable: false
+    Axis: Z
+    Channel Name: intensity
+    Class: rviz/PointCloud2
+    Color: 0; 176; 80
+    Color Transformer: FlatColor
+    Decay Time: 0
+    Enabled: true
+    Invert Rainbow: false
+    Max Color: 255; 255; 255
+    Min Color: 0; 0; 0
+    Name: Estimated tunnel axis
+    Position Transformer: XYZ
+    Queue Size: 2
+    Selectable: false
+    Size (Pixels): 4
+    Size (m): 0.019999999552965164
+    Style: Points
+    Topic: /bievr_lio/tunnel/estimated_axis
+    Unreliable: false
+    Use Fixed Frame: true
+    Use rainbow: true
+    Value: true
+  - Alpha: 1
+    Buffer Length: 1
+    Class: rviz/Path
+    Color: 128; 128; 128
+    Enabled: true
+    Head Diameter: 0.30000001192092896
+    Head Length: 0.20000000298023224
+    Length: 0.30000001192092896
+    Line Style: Lines
+    Line Width: 0.05000000074505806
+    Name: Estimated trajectory
+    Offset:
+      X: 0
+      Y: 0
+      Z: 0
+    Pose Color: 255; 85; 255
+    Pose Style: None
+    Queue Size: 10
+    Radius: 0.029999999329447746
+    Shaft Diameter: 0.10000000149011612
+    Shaft Length: 0.10000000149011612
+    Topic: /bievr_lio/path
+    Unreliable: false
+    Value: true
+  - Class: rviz/Marker
+    Enabled: true
+    Marker Topic: /bievr_lio/tunnel/slope_frame/x
+    Name: Slope frame X axis
+    Namespaces:
+      tunnel_local_axis_debug: true
+    Queue Size: 10
+    Value: true
+  - Class: rviz/Marker
+    Enabled: true
+    Marker Topic: /bievr_lio/tunnel/slope_frame/y
+    Name: Slope frame Y axis
+    Namespaces:
+      tunnel_local_axis_debug: true
+    Queue Size: 10
+    Value: true
+  - Class: rviz/Marker
+    Enabled: true
+    Marker Topic: /bievr_lio/tunnel/slope_frame/z
+    Name: Slope frame Z axis
+    Namespaces:
+      tunnel_local_axis_debug: true
+    Queue Size: 10
+    Value: true
+  - Alpha: 1
+    Autocompute Intensity Bounds: true
+    Autocompute Value Bounds:
+      Max Value: 10
+      Min Value: -10
       Value: true
-    - Class: rviz/Marker
-      Enabled: false
-      Marker Topic: /bievr_lio/tunnel/slope_plane
-      Name: Curved slope plane surface (50% alpha)
-      Namespaces:
-        {}
-      Queue Size: 10
-      Value: false
-    - Class: rviz/Marker
-      Enabled: true
-      Marker Topic: /bievr_lio/tunnel/slope_frame/x
-      Name: Slope frame X axis
-      Namespaces:
-        tunnel_local_axis_debug: true
-      Queue Size: 10
-      Value: true
-    - Class: rviz/Marker
-      Enabled: true
-      Marker Topic: /bievr_lio/tunnel/slope_frame/y
-      Name: Slope frame Y axis
-      Namespaces:
-        tunnel_local_axis_debug: true
-      Queue Size: 10
-      Value: true
-    - Class: rviz/Marker
-      Enabled: true
-      Marker Topic: /bievr_lio/tunnel/slope_frame/z
-      Name: Slope frame Z axis
-      Namespaces:
-        tunnel_local_axis_debug: true
-      Queue Size: 10
-      Value: true
-    - Alpha: 0.6000000238418579
-      Autocompute Intensity Bounds: true
-      Autocompute Value Bounds:
-        Max Value: 10
-        Min Value: -10
-        Value: true
-      Axis: Z
-      Channel Name: intensity
-      Class: rviz/PointCloud2
-      Color: 155; 155; 155
-      Color Transformer: FlatColor
-      Decay Time: 0
-      Enabled: false
-      Invert Rainbow: false
-      Max Color: 255; 255; 255
-      Min Color: 0; 0; 0
-      Name: Normal clustering full section
-      Position Transformer: XYZ
-      Queue Size: 2
-      Selectable: false
-      Size (Pixels): 2
-      Size (m): 0.019999999552965164
-      Style: Points
-      Topic: /bievr_lio/tunnel/normal_cluster_section
-      Unreliable: false
-      Use Fixed Frame: true
-      Use rainbow: true
-      Value: false
-    - Alpha: 0.6000000238418579
-      Autocompute Intensity Bounds: true
-      Autocompute Value Bounds:
-        Max Value: 10
-        Min Value: -10
-        Value: true
-      Axis: Z
-      Channel Name: intensity
-      Class: rviz/PointCloud2
-      Color: 155; 155; 155
-      Color Transformer: FlatColor
-      Decay Time: 0
-      Enabled: false
-      Invert Rainbow: false
-      Max Color: 255; 255; 255
-      Min Color: 0; 0; 0
-      Name: Distance clustering full section
-      Position Transformer: XYZ
-      Queue Size: 2
-      Selectable: false
-      Size (Pixels): 2
-      Size (m): 0.019999999552965164
-      Style: Points
-      Topic: /bievr_lio/tunnel/distance_cluster_section
-      Unreliable: false
-      Use Fixed Frame: true
-      Use rainbow: true
-      Value: false
-    - Alpha: 1
-      Autocompute Intensity Bounds: false
-      Autocompute Value Bounds:
-        Max Value: 10
-        Min Value: -10
-        Value: true
-      Axis: Z
-      Channel Name: intensity
-      Class: rviz/PointCloud2
-      Color: 255; 255; 255
-      Color Transformer: Intensity
-      Decay Time: 0
-      Enabled: false
-      Invert Rainbow: false
-      Max Color: 255; 255; 255
-      Max Intensity: 40
-      Min Color: 0; 0; 0
-      Min Intensity: 0
-      Name: Raw reflectivity cross-section
-      Position Transformer: XYZ
-      Queue Size: 2
-      Selectable: false
-      Size (Pixels): 2
-      Size (m): 0.019999999552965164
-      Style: Points
-      Topic: /bievr_lio/tunnel/cross_section_reflectivity
-      Unreliable: false
-      Use Fixed Frame: true
-      Use rainbow: true
-      Value: false
-    - Alpha: 1
-      Autocompute Intensity Bounds: false
-      Autocompute Value Bounds:
-        Max Value: 10
-        Min Value: -10
-        Value: true
-      Axis: Z
-      Channel Name: intensity
-      Class: rviz/PointCloud2
-      Color: 255; 255; 255
-      Color Transformer: Intensity
-      Decay Time: 0
-      Enabled: false
-      Invert Rainbow: false
-      Max Color: 255; 255; 255
-      Max Intensity: 11
-      Min Color: 0; 0; 0
-      Min Intensity: 0
-      Name: Normal clusters (preview)
-      Position Transformer: XYZ
-      Queue Size: 2
-      Selectable: false
-      Size (Pixels): 4
-      Size (m): 0.019999999552965164
-      Style: Points
-      Topic: /bievr_lio/tunnel/normal_clusters
-      Unreliable: false
-      Use Fixed Frame: true
-      Use rainbow: true
-      Value: false
-    - Alpha: 1
-      Autocompute Intensity Bounds: false
-      Autocompute Value Bounds:
-        Max Value: 10
-        Min Value: -10
-        Value: true
-      Axis: Z
-      Channel Name: intensity
-      Class: rviz/PointCloud2
-      Color: 255; 255; 255
-      Color Transformer: Intensity
-      Decay Time: 0
-      Enabled: false
-      Invert Rainbow: false
-      Max Color: 255; 255; 255
-      Max Intensity: 11
-      Min Color: 0; 0; 0
-      Min Intensity: 0
-      Name: Distance clusters (preview)
-      Position Transformer: XYZ
-      Queue Size: 2
-      Selectable: false
-      Size (Pixels): 4
-      Size (m): 0.019999999552965164
-      Style: Points
-      Topic: /bievr_lio/tunnel/distance_clusters
-      Unreliable: false
-      Use Fixed Frame: true
-      Use rainbow: true
-      Value: false
-    - Alpha: 0.800000011920929
-      Autocompute Intensity Bounds: true
-      Autocompute Value Bounds:
-        Max Value: 10
-        Min Value: -10
-        Value: true
-      Axis: Z
-      Channel Name: intensity
-      Class: rviz/PointCloud2
-      Color: 255; 65; 0
-      Color Transformer: FlatColor
-      Decay Time: 0
-      Enabled: true
-      Invert Rainbow: false
-      Max Color: 255; 255; 255
-      Min Color: 0; 0; 0
-      Name: Foreground candidates (preview)
-      Position Transformer: XYZ
-      Queue Size: 2
-      Selectable: false
-      Size (Pixels): 3
-      Size (m): 0.019999999552965164
-      Style: Points
-      Topic: /bievr_lio/tunnel/foreground_candidates
-      Unreliable: false
-      Use Fixed Frame: true
-      Use rainbow: true
-      Value: true
-    - Alpha: 1
-      Autocompute Intensity Bounds: true
-      Autocompute Value Bounds:
-        Max Value: 10
-        Min Value: -10
-        Value: true
-      Axis: Z
-      Channel Name: intensity
-      Class: rviz/PointCloud2
-      Color: 255; 65; 0
-      Color Transformer: FlatColor
-      Decay Time: 0
-      Enabled: true
-      Invert Rainbow: false
-      Max Color: 255; 255; 255
-      Min Color: 0; 0; 0
-      Name: Cross-section foreground (preview)
-      Position Transformer: XYZ
-      Queue Size: 2
-      Selectable: false
-      Size (Pixels): 4
-      Size (m): 0.019999999552965164
-      Style: Points
-      Topic: /bievr_lio/tunnel/foreground_cross_section
-      Unreliable: false
-      Use Fixed Frame: true
-      Use rainbow: true
-      Value: true
-    - Alpha: 1
-      Autocompute Intensity Bounds: true
-      Autocompute Value Bounds:
-        Max Value: 10
-        Min Value: -10
-        Value: true
-      Axis: Z
-      Channel Name: intensity
-      Class: rviz/PointCloud2
-      Color: 0; 255; 255
-      Color Transformer: FlatColor
-      Decay Time: 0
-      Enabled: true
-      Invert Rainbow: false
-      Max Color: 255; 255; 255
-      Min Color: 0; 0; 0
-      Name: Fitted ground line
-      Position Transformer: XYZ
-      Queue Size: 2
-      Selectable: false
-      Size (Pixels): 3
-      Size (m): 0.019999999552965164
-      Style: Points
-      Topic: /bievr_lio/tunnel/foreground_floor
-      Unreliable: false
-      Use Fixed Frame: true
-      Use rainbow: true
-      Value: true
-    - Alpha: 1
-      Autocompute Intensity Bounds: true
-      Autocompute Value Bounds:
-        Max Value: 10
-        Min Value: -10
-        Value: true
-      Axis: Z
-      Channel Name: intensity
-      Class: rviz/PointCloud2
-      Color: 255; 255; 0
-      Color Transformer: FlatColor
-      Decay Time: 0
-      Enabled: true
-      Invert Rainbow: false
-      Max Color: 255; 255; 255
-      Min Color: 0; 0; 0
-      Name: Geometric foreground seeds
-      Position Transformer: XYZ
-      Queue Size: 2
-      Selectable: false
-      Size (Pixels): 4
-      Size (m): 0.019999999552965164
-      Style: Points
-      Topic: /bievr_lio/tunnel/foreground_geometry_seed
-      Unreliable: false
-      Use Fixed Frame: true
-      Use rainbow: true
-      Value: true
-    - Alpha: 1
-      Autocompute Intensity Bounds: true
-      Autocompute Value Bounds:
-        Max Value: 10
-        Min Value: -10
-        Value: true
-      Axis: Z
-      Channel Name: intensity
-      Class: rviz/PointCloud2
-      Color: 255; 0; 255
-      Color Transformer: FlatColor
-      Decay Time: 0
-      Enabled: true
-      Invert Rainbow: false
-      Max Color: 255; 255; 255
-      Min Color: 0; 0; 0
-      Name: Axial-normal foreground seeds
-      Position Transformer: XYZ
-      Queue Size: 2
-      Selectable: false
-      Size (Pixels): 5
-      Size (m): 0.019999999552965164
-      Style: Points
-      Topic: /bievr_lio/tunnel/foreground_normal_seed
-      Unreliable: false
-      Use Fixed Frame: true
-      Use rainbow: true
-      Value: true
-    - Alpha: 1
-      Autocompute Intensity Bounds: true
-      Autocompute Value Bounds:
-        Max Value: 10
-        Min Value: -10
-        Value: true
-      Axis: Z
-      Channel Name: intensity
-      Class: rviz/PointCloud2
-      Color: 255; 128; 128
-      Color Transformer: FlatColor
-      Decay Time: 10
-      Enabled: false
-      Invert Rainbow: false
-      Max Color: 255; 255; 255
-      Min Color: 0; 0; 0
-      Name: Scan axial features
-      Position Transformer: XYZ
-      Queue Size: 2
-      Selectable: false
-      Size (Pixels): 3
-      Size (m): 0.019999999552965164
-      Style: Points
-      Topic: /bievr_lio/tunnel/scan_axial
-      Unreliable: false
-      Use Fixed Frame: true
-      Use rainbow: true
-      Value: false
-    - Alpha: 1
-      Autocompute Intensity Bounds: true
-      Autocompute Value Bounds:
-        Max Value: 10
-        Min Value: -10
-        Value: true
-      Axis: Z
-      Channel Name: intensity
-      Class: rviz/PointCloud2
-      Color: 128; 176; 255
-      Color Transformer: FlatColor
-      Decay Time: 10
-      Enabled: false
-      Invert Rainbow: false
-      Max Color: 255; 255; 255
-      Min Color: 0; 0; 0
-      Name: Scan non-axial features
-      Position Transformer: XYZ
-      Queue Size: 2
-      Selectable: false
-      Size (Pixels): 3
-      Size (m): 0.019999999552965164
-      Style: Points
-      Topic: /bievr_lio/tunnel/scan_nonaxial
-      Unreliable: false
-      Use Fixed Frame: true
-      Use rainbow: true
-      Value: false
-    - Alpha: 1
-      Autocompute Intensity Bounds: true
-      Autocompute Value Bounds:
-        Max Value: 10
-        Min Value: -10
-        Value: true
-      Axis: Z
-      Channel Name: intensity
-      Class: rviz/PointCloud2
-      Color: 255; 0; 0
-      Color Transformer: FlatColor
-      Decay Time: 10
-      Enabled: false
-      Invert Rainbow: false
-      Max Color: 255; 255; 255
-      Min Color: 0; 0; 0
-      Name: Map axial surfaces
-      Position Transformer: XYZ
-      Queue Size: 2
-      Selectable: false
-      Size (Pixels): 4
-      Size (m): 0.009999999776482582
-      Style: Points
-      Topic: /bievr_lio/tunnel/map_axial
-      Unreliable: false
-      Use Fixed Frame: true
-      Use rainbow: true
-      Value: false
-    - Alpha: 1
-      Autocompute Intensity Bounds: true
-      Autocompute Value Bounds:
-        Max Value: 10
-        Min Value: -10
-        Value: true
-      Axis: Z
-      Channel Name: intensity
-      Class: rviz/PointCloud2
-      Color: 0; 80; 255
-      Color Transformer: FlatColor
-      Decay Time: 10
-      Enabled: false
-      Invert Rainbow: false
-      Max Color: 255; 255; 255
-      Min Color: 0; 0; 0
-      Name: Map non-axial surfaces
-      Position Transformer: XYZ
-      Queue Size: 2
-      Selectable: false
-      Size (Pixels): 3
-      Size (m): 0.019999999552965164
-      Style: Points
-      Topic: /bievr_lio/tunnel/map_nonaxial
-      Unreliable: false
-      Use Fixed Frame: true
-      Use rainbow: true
-      Value: false
-    - Alpha: 1
-      Autocompute Intensity Bounds: true
-      Autocompute Value Bounds:
-        Max Value: 10
-        Min Value: -10
-        Value: true
-      Axis: Z
-      Channel Name: intensity
-      Class: rviz/PointCloud2
-      Color: 255; 192; 0
-      Color Transformer: FlatColor
-      Decay Time: 0
-      Enabled: true
-      Invert Rainbow: false
-      Max Color: 255; 255; 255
-      Min Color: 0; 0; 0
-      Name: Semantic dynamic points (#FFC000)
-      Position Transformer: XYZ
-      Queue Size: 1
-      Selectable: false
-      Size (Pixels): 4
-      Size (m): 0.009999999776482582
-      Style: Points
-      Topic: /bievr_lio/tunnel/semantic/filtered_points
-      Unreliable: false
-      Use Fixed Frame: true
-      Use rainbow: true
-      Value: true
-    - Alpha: 1
-      Autocompute Intensity Bounds: true
-      Autocompute Value Bounds:
-        Max Value: 10
-        Min Value: -10
-        Value: true
-      Axis: Z
-      Channel Name: intensity
-      Class: rviz/PointCloud2
-      Color: 252; 175; 62
-      Color Transformer: FlatColor
-      Decay Time: 0
-      Enabled: true
-      Invert Rainbow: false
-      Max Color: 255; 255; 255
-      Min Color: 0; 0; 0
-      Name: Semantic projection 3D window (#FFEAA7)
-      Position Transformer: XYZ
-      Queue Size: 1
-      Selectable: false
-      Size (Pixels): 3
-      Size (m): 0.03999999910593033
-      Style: Points
-      Topic: /bievr_lio/tunnel/semantic/projection_window
-      Unreliable: false
-      Use Fixed Frame: true
-      Use rainbow: true
-      Value: true
-    - Class: rviz/Marker
-      Enabled: true
-      Marker Topic: /bievr_lio/tunnel/semantic/projection_plane
-      Name: Semantic projection plane (50% alpha)
-      Namespaces:
-        tunnel_projection_section: true
-      Queue Size: 1
-      Value: true
-    - Class: rviz/Marker
-      Enabled: true
-      Marker Topic: /bievr_lio/tunnel/semantic/projection_grid
-      Name: Semantic front-section occupied cells (#FFEAA7)
-      Namespaces:
-        tunnel_projection_grid: true
-      Queue Size: 1
-      Value: true
+    Axis: Z
+    Channel Name: intensity
+    Class: rviz/PointCloud2
+    Color: 255; 192; 0
+    Color Transformer: FlatColor
+    Decay Time: 0
+    Enabled: true
+    Invert Rainbow: false
+    Max Color: 255; 255; 255
+    Min Color: 0; 0; 0
+    Name: Semantic dynamic points (#FFC000)
+    Position Transformer: XYZ
+    Queue Size: 1
+    Selectable: false
+    Size (Pixels): 4
+    Size (m): 0.009999999776482582
+    Style: Points
+    Topic: /bievr_lio/tunnel/semantic/filtered_points
+    Unreliable: false
+    Use Fixed Frame: true
+    Use rainbow: true
+    Value: true
+  - Class: rviz/Marker
+    Enabled: true
+    Marker Topic: /bievr_lio/tunnel/semantic/projection_plane
+    Name: Semantic projection plane (50% alpha)
+    Namespaces:
+      tunnel_projection_section: true
+    Queue Size: 1
+    Value: true
+  - Class: rviz/Marker
+    Enabled: true
+    Marker Topic: /bievr_lio/tunnel/semantic/projection_grid
+    Name: Semantic front-section occupied cells (#FFEAA7)
+    Namespaces:
+      tunnel_projection_grid: true
+    Queue Size: 1
+    Value: true
   Enabled: true
   Global Options:
     Background Color: 255; 255; 255
@@ -1015,27 +389,27 @@ Visualization Manager:
     Frame Rate: 30
   Name: root
   Tools:
-    - Class: rviz/Interact
-      Hide Inactive Objects: true
-    - Class: rviz/MoveCamera
-    - Class: rviz/Select
-    - Class: rviz/FocusCamera
-    - Class: rviz/Measure
-    - Class: rviz/SetInitialPose
-      Theta std deviation: 0.2617993950843811
-      Topic: /initialpose
-      X std deviation: 0.5
-      Y std deviation: 0.5
-    - Class: rviz/SetGoal
-      Topic: /move_base_simple/goal
-    - Class: rviz/PublishPoint
-      Single click: true
-      Topic: /clicked_point
+  - Class: rviz/Interact
+    Hide Inactive Objects: true
+  - Class: rviz/MoveCamera
+  - Class: rviz/Select
+  - Class: rviz/FocusCamera
+  - Class: rviz/Measure
+  - Class: rviz/SetInitialPose
+    Theta std deviation: 0.2617993950843811
+    Topic: /initialpose
+    X std deviation: 0.5
+    Y std deviation: 0.5
+  - Class: rviz/SetGoal
+    Topic: /move_base_simple/goal
+  - Class: rviz/PublishPoint
+    Single click: true
+    Topic: /clicked_point
   Value: true
   Views:
     Current:
       Class: rviz/Orbit
-      Distance: 133.1132354736328
+      Distance: 234.5909881591797
       Enable Stereo Rendering:
         Stereo Eye Separation: 0.05999999865889549
         Stereo Focal Distance: 1
@@ -1054,10 +428,8 @@ Visualization Manager:
       Pitch: 0.8997976779937744
       Target Frame: imu
       Yaw: 0.00040340423583984375
-    Saved: ~
+    Saved: null
 Window Geometry:
-  Axial residual count and ratio:
-    collapsed: false
   Displays:
     collapsed: false
   Height: 1472
@@ -1065,9 +437,7 @@ Window Geometry:
   Hide Right Dock: false
   Image:
     collapsed: false
-  Network target mask (white=object):
-    collapsed: false
-  QMainWindow State: 000000ff00000000fd0000000400000000000003b100000524fc020000000ffb000000100044006900730070006c006100790073010000006e000002c70000018200fffffffb0000000a0049006d00610067006501000003410000008a0000002600fffffffb0000001200530065006c0065006300740069006f006e00000001ae000000b0000000b000fffffffb0000001e0054006f006f006c002000500072006f007000650072007400690065007302000001ed000001df000003fe000002a8fb000000120056006900650077007300200054006f006f02000001df000002110000018500000122fb000000200054006f006f006c002000500072006f0070006500720074006900650073003203000002880000011d000002210000017afb0000002000730065006c0065006300740069006f006e00200062007500660066006500720200000138000000aa0000023a00000294fb00000014005700690064006500530074006500720065006f02000000e6000000d2000003ee0000030bfb0000000c004b0069006e0065006300740200000186000001060000030c00000261fb00000044004e006500740077006f0072006b00200074006100720067006500740020006d00610073006b0020002800770068006900740065003d006f0062006a006500630074002900000001050000012a0000002600fffffffb0000006400540075006e006e0065006c00200063006c0061007300730069006600690065007200200069006e007000750074002000280047003d006c006f0067002d00720061006e00670065002c00200042003d006f00630063007500700061006e00630079002901000003d7000000a90000002600fffffffb0000008000530065006d0061006e0074006900630020006e006500740077006f0072006b00200069006e007000750074002000280052003d006f00630063007500700061006e00630079002c00200047003d007200650066006c00650063007400690076006900740079002c00200042003d0076006500720074006900630061006c0029010000042e000001640000000000000000fb0000008000530065006d0061006e0074006900630020006e006500740077006f0072006b00200069006e007000750074002000280052003d007200650066006c00650063007400690076006900740079002c00200047003d006f00630063007500700061006e00630079002c00200042003d0076006500720074006900630061006c0029010000048c000000360000002600fffffffb0000006600530065006d0061006e0074006900630020007300650067006d0065006e0074006100740069006f006e00200028007400610072006700650074003d0023004600460043003000300030002c0020006f0074006800650072003d00770068006900740065002901000004ce000000c40000002600fffffffb0000003c0041007800690061006c00200072006500730069006400750061006c00200063006f0075006e007400200061006e006400200072006100740069006f00000004eb000000a70000002600ffffff00000001000003b200000524fc0200000003fb0000001e0054006f006f006c002000500072006f00700065007200740069006500730100000041000000780000000000000000fb0000000a00560069006500770073000000006e000005240000013200fffffffb0000001200530065006c0065006300740069006f006e010000025a000000b20000000000000000000000020000097000000055fc0100000006fb000000260043003100200072006100770020007200650066006c006500630074006900760069007400790000000000000001df0000000000000000fb00000028004300320020006e006f0072006d0061006c002d006100780069007300200061006e0067006c006500000000000000025a0000000000000000fb00000026004300330020006c00610074006500720061006c00200070006f0073006900740069006f006e00000000000000032a0000000000000000fb000000280043003400200076006500720074006900630061006c00200070006f0073006900740069006f006e0000000000000004d20000000000000000fb00000018004300350020006f00630063007500700061006e006300790000000000000009700000000000000000fb0000000a00560069006500770073030000004e00000080000002e100000197000000030000071400000060fc0100000002fb0000000800540069006d00650000000000000007140000077d00fffffffb0000000800540069006d00650100000000000004500000000000000000000005b30000052400000004000000040000000800000008fc0000000100000002000000010000000a0054006f006f006c00730100000000ffffffff0000000000000000
+  QMainWindow State: 000000ff00000000fd00000004000000000000037c00000524fc020000000ffb000000100044006900730070006c006100790073000000006e000002c70000018200fffffffb0000000a0049006d006100670065010000006e0000021d0000002600fffffffb0000001200530065006c0065006300740069006f006e00000001ae000000b0000000b000fffffffb0000001e0054006f006f006c002000500072006f007000650072007400690065007302000001ed000001df000003fe000002a8fb000000120056006900650077007300200054006f006f02000001df000002110000018500000122fb000000200054006f006f006c002000500072006f0070006500720074006900650073003203000002880000011d000002210000017afb0000002000730065006c0065006300740069006f006e00200062007500660066006500720200000138000000aa0000023a00000294fb00000014005700690064006500530074006500720065006f02000000e6000000d2000003ee0000030bfb0000000c004b0069006e0065006300740200000186000001060000030c00000261fb00000044004e006500740077006f0072006b00200074006100720067006500740020006d00610073006b0020002800770068006900740065003d006f0062006a006500630074002900000001050000012a0000002600fffffffb0000006400540075006e006e0065006c00200063006c0061007300730069006600690065007200200069006e007000750074002000280047003d006c006f0067002d00720061006e00670065002c00200042003d006f00630063007500700061006e00630079002901000002970000010a0000002600fffffffb0000008000530065006d0061006e0074006900630020006e006500740077006f0072006b00200069006e007000750074002000280052003d006f00630063007500700061006e00630079002c00200047003d007200650066006c00650063007400690076006900740079002c00200042003d0076006500720074006900630061006c0029010000042e000001640000000000000000fb0000008000530065006d0061006e0074006900630020006e006500740077006f0072006b00200069006e007000750074002000280052003d007200650066006c00650063007400690076006900740079002c00200047003d006f00630063007500700061006e00630079002c00200042003d0076006500720074006900630061006c0029000000022b000001990000002600fffffffb0000006600530065006d0061006e0074006900630020007300650067006d0065006e0074006100740069006f006e00200028007400610072006700650074003d0023004600460043003000300030002c0020006f0074006800650072003d00770068006900740065002901000003ad000001e50000002600fffffffb0000003c0041007800690061006c00200072006500730069006400750061006c00200063006f0075006e007400200061006e006400200072006100740069006f00000004eb000000a70000002600ffffff00000001000003b200000524fc0200000003fb0000001e0054006f006f006c002000500072006f00700065007200740069006500730100000041000000780000000000000000fb0000000a00560069006500770073000000006e000005240000013200fffffffb0000001200530065006c0065006300740069006f006e010000025a000000b20000000000000000000000020000097000000055fc0100000006fb000000260043003100200072006100770020007200650066006c006500630074006900760069007400790000000000000001df0000000000000000fb00000028004300320020006e006f0072006d0061006c002d006100780069007300200061006e0067006c006500000000000000025a0000000000000000fb00000026004300330020006c00610074006500720061006c00200070006f0073006900740069006f006e00000000000000032a0000000000000000fb000000280043003400200076006500720074006900630061006c00200070006f0073006900740069006f006e0000000000000004d20000000000000000fb00000018004300350020006f00630063007500700061006e006300790000000000000009700000000000000000fb0000000a00560069006500770073030000004e00000080000002e100000197000000030000071400000060fc0100000002fb0000000800540069006d00650000000000000007140000077d00fffffffb0000000800540069006d00650100000000000004500000000000000000000005e80000052400000004000000040000000800000008fc0000000100000002000000010000000a0054006f006f006c00730100000000ffffffff0000000000000000
   Selection:
     collapsed: false
   Semantic network input (R=reflectivity, G=occupancy, B=vertical):

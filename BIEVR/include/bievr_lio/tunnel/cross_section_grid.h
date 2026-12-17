@@ -341,6 +341,107 @@ inline TriangleList makeProjectionSectionPlane(
   return mesh;
 }
 
+// Combined atomic TriangleList containing both the translucent front cross-section plane
+// and all 12 orange curved wireframe edges in a single RViz Marker (zero frame-lag misalignment).
+inline TriangleList makeProjectionVolumeWithPlane(
+    const SectionBasis& basis, double end_sign, double front_extension_m = 0.0) {
+  TriangleList mesh;
+  if (!basis.origin_W.allFinite() || !basis.axis_W.allFinite() ||
+      !basis.lateral_W.allFinite() || !basis.vertical_W.allFinite() ||
+      !sectionAxialBoundsValid(basis)) {
+    return mesh;
+  }
+
+  double min_s = basis.min_axial_m;
+  double max_s = basis.max_axial_m;
+  if (std::isfinite(front_extension_m) && front_extension_m > 0.0) {
+    if (end_sign < 0.0) min_s -= front_extension_m;
+    else if (end_sign > 0.0) max_s += front_extension_m;
+  }
+  const double range = max_s - min_s;
+  if (!(range > 0.0)) return mesh;
+
+  const auto pushTri = [&](const V3& a, const V3& b, const V3& c, const Eigen::Vector4d& col) {
+    mesh.points.push_back(a);
+    mesh.points.push_back(b);
+    mesh.points.push_back(c);
+    mesh.vertex_colors.push_back(col);
+    mesh.vertex_colors.push_back(col);
+    mesh.vertex_colors.push_back(col);
+  };
+  const auto pushQuad = [&](const V3& a, const V3& b, const V3& c, const V3& d,
+                            const Eigen::Vector4d& col) {
+    pushTri(a, b, c, col);
+    pushTri(a, c, d, col);
+  };
+
+  // Crossed thin ribbon segment so wireframe lines remain crisp from any viewing angle.
+  const Eigen::Vector4d kEdgeColor(1.0, 0.62, 0.12, 0.95);
+  constexpr double kHalfThick = 0.09;
+  const auto pushEdgeSeg = [&](const V3& p0, const V3& p1, const V3& n1, const V3& n2) {
+    pushQuad(p0 - kHalfThick * n1, p1 - kHalfThick * n1, p1 + kHalfThick * n1,
+             p0 + kHalfThick * n1, kEdgeColor);
+    pushQuad(p0 - kHalfThick * n2, p1 - kHalfThick * n2, p1 + kHalfThick * n2,
+             p0 + kHalfThick * n2, kEdgeColor);
+  };
+
+  constexpr double w = CrossSectionGrid::kHalfWidth;
+  constexpr double h = CrossSectionGrid::kHalfHeight;
+  const V3 v_hat = basis.vertical_W;
+
+  // 1. Translucent front cross-section plane.
+  const double s_front = projectionFrontAxialCoordinate(basis, end_sign, front_extension_m);
+  Point cf;
+  V3 tf, lf;
+  if (sectionFrameAt(basis, s_front, cf, tf, lf)) {
+    const Eigen::Vector4d kPlaneColor(0.84, 0.79, 0.67, 0.50);
+    const V3 bl = cf - w * lf - h * v_hat;
+    const V3 br = cf + w * lf - h * v_hat;
+    const V3 tr = cf + w * lf + h * v_hat;
+    const V3 tl = cf - w * lf + h * v_hat;
+    pushQuad(bl, br, tr, tl, kPlaneColor);
+  }
+
+  // 2. Four curved longitudinal edges.
+  constexpr int kSteps = 48;
+  for (double u : {-w, w}) {
+    for (double v : {-h, h}) {
+      Point prev_p;
+      bool has_prev = false;
+      for (int i = 0; i <= kSteps; ++i) {
+        const double s = min_s + range * (static_cast<double>(i) / kSteps);
+        Point c;
+        V3 t, l;
+        if (!sectionFrameAt(basis, s, c, t, l)) {
+          has_prev = false;
+          continue;
+        }
+        const Point p = c + u * l + v * v_hat;
+        if (has_prev) pushEdgeSeg(prev_p, p, l, v_hat);
+        prev_p = p;
+        has_prev = true;
+      }
+    }
+  }
+
+  // 3. Two rectangular end caps (8 edges).
+  for (double s : {min_s, max_s}) {
+    Point c;
+    V3 t, l;
+    if (!sectionFrameAt(basis, s, c, t, l)) continue;
+    const V3 bl = c - w * l - h * v_hat;
+    const V3 br = c + w * l - h * v_hat;
+    const V3 tr = c + w * l + h * v_hat;
+    const V3 tl = c - w * l + h * v_hat;
+    pushEdgeSeg(bl, br, t, v_hat);
+    pushEdgeSeg(tl, tr, t, v_hat);
+    pushEdgeSeg(bl, tl, t, l);
+    pushEdgeSeg(br, tr, t, l);
+  }
+
+  return mesh;
+}
+
 inline TriangleList makeProjectionGridMesh(const CrossSectionGrid& grid,
                                            const SectionBasis& basis, double end_sign,
                                            double front_extension_m = 0.0) {

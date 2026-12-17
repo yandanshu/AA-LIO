@@ -19,7 +19,14 @@ find_package(glog QUIET)
 
 set(ONNXRUNTIME_ROOT "$ENV{ONNXRUNTIME_ROOT}" CACHE PATH "ONNX Runtime C++ release root")
 if(NOT ONNXRUNTIME_ROOT)
-  set(ONNXRUNTIME_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/../../../.deps/onnxruntime-linux-x64-1.19.2")
+  foreach(_ort_cand
+      "${CMAKE_CURRENT_SOURCE_DIR}/../../../.deps/onnxruntime-linux-x64-1.19.2"
+      "${CMAKE_BINARY_DIR}/../../.deps/onnxruntime-linux-x64-1.19.2")
+    if(EXISTS "${_ort_cand}/include/onnxruntime_cxx_api.h")
+      set(ONNXRUNTIME_ROOT "${_ort_cand}")
+      break()
+    endif()
+  endforeach()
 endif()
 if(NOT EXISTS "${ONNXRUNTIME_ROOT}/include/onnxruntime_cxx_api.h" OR
    NOT EXISTS "${ONNXRUNTIME_ROOT}/lib/libonnxruntime.so")

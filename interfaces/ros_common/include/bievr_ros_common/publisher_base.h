@@ -232,6 +232,17 @@ class PublisherBase {
       msg.points.emplace_back();
       vecToMsg(point, msg.points.back());
     }
+    if (mesh.vertex_colors.size() == mesh.points.size() && !mesh.vertex_colors.empty()) {
+      msg.color.a = 1.0;
+      msg.colors.reserve(mesh.vertex_colors.size());
+      for (const Eigen::Vector4d& rgba : mesh.vertex_colors) {
+        msg.colors.emplace_back();
+        msg.colors.back().r = static_cast<float>(std::clamp(rgba[0], 0.0, 1.0));
+        msg.colors.back().g = static_cast<float>(std::clamp(rgba[1], 0.0, 1.0));
+        msg.colors.back().b = static_cast<float>(std::clamp(rgba[2], 0.0, 1.0));
+        msg.colors.back().a = static_cast<float>(std::clamp(rgba[3], 0.0, 1.0));
+      }
+    }
     publishers_[topic].publish(msg);
     return true;
   }

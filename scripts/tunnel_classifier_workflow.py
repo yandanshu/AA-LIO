@@ -52,28 +52,28 @@ def run_stage(name,command,out):
         if code:raise RuntimeError(f'{name} failed (exit {code}); see {out}/logs/{name}.log')
 
 def write_report(out,report):
-    lines=['# 隧道分类器训练报告','',f"状态：{report['status']}",f"开始时间：{report['started_at']}",f"结束时间：{report['finished_at']}",f"总耗时：{report['duration_s']:.1f} 秒",f"采样间隔：{report['interval_s']} 秒；边界排除：±{report['margin_s']} 秒",'']
+    lines=['# Tunnel Classifier Training Report','',f"Status: {report['status']}",f"Started: {report['started_at']}",f"Finished: {report['finished_at']}",f"Duration: {report['duration_s']:.1f} s",f"Sampling interval: {report['interval_s']} s; boundary margin: +/-{report['margin_s']} s",'']
     dataset=report.get('dataset')
     if dataset:
-        lines+=['## 数据','',f"总样本数：{dataset['total']}；缺失：{dataset['missing']}；实际帧落入边界排除区：{dataset['boundary_skipped']}",'','| 划分 | 隧道外 | 隧道内 |','|---|---:|---:|']
+        lines+=['## Dataset','',f"Total samples: {dataset['total']}; missing: {dataset['missing']}; skipped near boundary: {dataset['boundary_skipped']}",'','| Split | Outside | Inside |','|---|---:|---:|']
         for split,c in dataset['split_counts'].items():lines.append(f"| {split} | {c['outside']} | {c['inside']} |")
-        lines+=['','| 序列 | 划分 | 隧道外 | 隧道内 |','|---|---|---:|---:|']
+        lines+=['','| Sequence | Split | Outside | Inside |','|---|---|---:|---:|']
         for b in dataset['bags']:lines.append(f"| {b['bag']} | {b['split']} | {b['outside']} | {b['inside']} |")
     training=report.get('training')
     if training:
-        lines+=['','## 训练','',f"设备：{training['device']}；最佳轮次：{training['best_epoch']}；实际轮次：{training['epochs_completed']}/{training['max_epochs']}；batch：{training['batch']}",f"训练耗时：{training['duration_s']:.1f} 秒；类别平衡：按训练集类别数量倒数加权抽样。"]
+        lines+=['','## Training','',f"Device: {training['device']}; best epoch: {training['best_epoch']}; epochs: {training['epochs_completed']}/{training['max_epochs']}; batch: {training['batch']}",f"Training time: {training['duration_s']:.1f} s; class balance: inverse-frequency weighted sampling."]
     metrics=report.get('metrics')
     if metrics:
-        lines+=['','## 验证集结果（阈值 0.5，正类为隧道内）','']
-        for key,title in [('loss','BCE loss'),('accuracy','准确率'),('balanced_accuracy','平衡准确率'),('precision','精确率'),('recall','召回率'),('f1','F1'),('specificity','特异度')]:lines.append(f"- {title}：{metrics[key]:.6f}")
-        lines+=['','混淆矩阵：行=真实类别，列=预测类别。','', '| | 预测隧道外 | 预测隧道内 |','|---|---:|---:|',f"| 真实隧道外 | {metrics['tn']} | {metrics['fp']} |",f"| 真实隧道内 | {metrics['fn']} | {metrics['tp']} |"]
+        lines+=['','## Validation Results (threshold 0.5, positive = inside tunnel)','']
+        for key,title in [('loss','BCE loss'),('accuracy','Accuracy'),('balanced_accuracy','Balanced accuracy'),('precision','Precision'),('recall','Recall'),('f1','F1'),('specificity','Specificity')]:lines.append(f"- {title}: {metrics[key]:.6f}")
+        lines+=['','Confusion matrix (rows = ground truth, cols = prediction):','', '| | Pred Outside | Pred Inside |','|---|---:|---:|',f"| GT Outside | {metrics['tn']} | {metrics['fp']} |",f"| GT Inside | {metrics['fn']} | {metrics['tp']} |"]
     validation=report.get('onnx_validation')
-    if validation:lines+=['','## ONNX 验证','',f"通过：{validation['passed']}；验证样本：{validation['samples']}；最大概率差：{validation['max_absolute_error']:.9g}",'输入：float32 [1,2,32,256]；输出：float32 [1,1]；opset 17。']
-    lines+=['',f"模型：{out/'best.onnx'}",f"算法配置已更新：{report.get('params_updated',False)}"]
-    if report.get('error'):lines+=['',f"失败阶段：{report['stage']}",f"错误：{report['error']}"]
-    if report.get('model_sha256'):lines.append('模型 SHA256：'+report['model_sha256'])
+    if validation:lines+=['','## ONNX Validation','',f"Passed: {validation['passed']}; samples: {validation['samples']}; max abs diff: {validation['max_absolute_error']:.9g}",'Input: float32 [1,2,32,256]; output: float32 [1,1]; opset 17.']
+    lines+=['',f"Model: {out/'best.onnx'}",f"Config updated: {report.get('params_updated',False)}"]
+    if report.get('error'):lines+=['',f"Failed stage: {report['stage']}",f"Error: {report['error']}"]
+    if report.get('model_sha256'):lines.append('Model SHA256: '+report['model_sha256'])
     text='\n'.join(lines)+'\n';(out/'report.md').write_text(text);(out/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
-    print('\n'+text,flush=True);print(f"报告文件：{out/'report.md'}",flush=True)
+    print('\n'+text,flush=True);print(f"Report: {out/'report.md'}",flush=True)
 
 def main():
     p=argparse.ArgumentParser()
@@ -87,8 +87,8 @@ def main():
     p.add_argument('--device',default='auto')
     args=p.parse_args()
     if args.interval_s is None:
-        try:args.interval_s=float(input('采样间隔 n（秒，默认 3）: ').strip() or '3')
-        except (ValueError,EOFError):p.error('请输入有效的正数秒数')
+        try:args.interval_s=float(input('Sampling interval n (seconds, default 3): ').strip() or '3')
+        except (ValueError,EOFError):p.error('Please enter a valid positive number of seconds')
     if not math.isfinite(args.interval_s) or args.interval_s<=0:p.error('interval-s must be positive and finite')
     if not math.isfinite(args.margin_s) or args.margin_s<0:p.error('margin-s must be nonnegative and finite')
     if args.epochs<1 or args.batch<1:p.error('epochs and batch must be positive')

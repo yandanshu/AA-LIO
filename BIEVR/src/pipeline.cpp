@@ -398,11 +398,24 @@ void Pipeline::processFrame(const std::vector<ImuMeasurement>& imu_data,
   }
 
   constexpr double kFrontExtensionMeters = tunnel::kProjectionFrontExtensionMeters;
+  std::optional<tunnel::SectionBasis> viz_basis = projection_basis;
+  if (viz_basis) {
+    // Fixed visualization axial length to avoid frame-to-frame jitter from far outlier points.
+    constexpr double kVizFrontMeters = 80.0;
+    const double back_m = (viz_basis->min_axial_m < -5.0) ? -40.0 : 0.0;
+    if (axis_arrow_sign_ >= 0.0) {
+      viz_basis->min_axial_m = back_m;
+      viz_basis->max_axial_m = kVizFrontMeters;
+    } else {
+      viz_basis->min_axial_m = -kVizFrontMeters;
+      viz_basis->max_axial_m = -back_m;
+    }
+  }
   if (config_.publish_tunnel_viz && hasSubscribers("tunnel/semantic/projection_window")) {
     Pointcloud window =
-        projection_basis
-            ? tunnel::makeProjectionWindowWireframe(*projection_basis, axis_arrow_sign_,
-                                                     kFrontExtensionMeters)
+        viz_basis
+            ? tunnel::makeProjectionWindowWireframe(*viz_basis, axis_arrow_sign_,
+                                                    kFrontExtensionMeters)
             : Pointcloud{};
     publish(window, header, "tunnel/semantic/projection_window");
   }
@@ -410,9 +423,9 @@ void Pipeline::processFrame(const std::vector<ImuMeasurement>& imu_data,
   if (config_.publish_tunnel_viz &&
       hasMarkerSubscribers("tunnel/semantic/projection_plane")) {
     const TriangleList plane =
-        projection_basis
-            ? tunnel::makeProjectionSectionPlane(*projection_basis, axis_arrow_sign_,
-                                                 kFrontExtensionMeters)
+        viz_basis
+            ? tunnel::makeProjectionVolumeWithPlane(*viz_basis, axis_arrow_sign_,
+                                                    kFrontExtensionMeters)
             : TriangleList{};
     publish(plane, header, "tunnel/semantic/projection_plane");
   }
@@ -420,8 +433,8 @@ void Pipeline::processFrame(const std::vector<ImuMeasurement>& imu_data,
   if (config_.publish_tunnel_viz &&
       hasMarkerSubscribers("tunnel/semantic/projection_grid")) {
     const TriangleList grid_mesh =
-        semantic_res.grid && projection_basis
-            ? tunnel::makeProjectionGridMesh(*semantic_res.grid, *projection_basis,
+        semantic_res.grid && viz_basis
+            ? tunnel::makeProjectionGridMesh(*semantic_res.grid, *viz_basis,
                                              axis_arrow_sign_, kFrontExtensionMeters)
             : TriangleList{};
     publish(grid_mesh, header, "tunnel/semantic/projection_grid");
@@ -430,7 +443,7 @@ void Pipeline::processFrame(const std::vector<ImuMeasurement>& imu_data,
   if (config_.publish_tunnel_viz &&
       hasSubscribers("tunnel/semantic/projection_points")) {
     Pointcloud projected_points;
-    if (semantic_res.valid && projection_basis) {
+    if (semantic_res.valid && viz_basis) {
       std::vector<size_t> section_indices;
       section_indices.reserve(semantic_res.removed_indices.size() +
                               semantic_res.kept_indices.size());
@@ -439,7 +452,7 @@ void Pipeline::processFrame(const std::vector<ImuMeasurement>& imu_data,
       section_indices.insert(section_indices.end(), semantic_res.kept_indices.begin(),
                              semantic_res.kept_indices.end());
       projected_points = tunnel::projectPointsToFrontSection(
-          points_undistorted_I, section_indices, T_W_I_init, *projection_basis,
+          points_undistorted_I, section_indices, T_W_I_init, *viz_basis,
           axis_arrow_sign_, kFrontExtensionMeters);
     }
     publish(projected_points, header, "tunnel/semantic/projection_points");
@@ -787,8 +800,12 @@ void Pipeline::publishTunnelVisualizations(const Header& header, const Transform
       if (hasSubscribers("tunnel/estimated_axis")) {
         const auto [fit_min, fit_max] =
             tunnel::axialRangeInFitFrame(full_scan_points_I, T_W_I, T_W_fit);
+        constexpr double kVizFrontMeters = 80.0;
+        const double back_m = (fit_min < -5.0) ? -40.0 : 0.0;
+        const double axis_min = (axis_arrow_sign_ >= 0.0) ? back_m : -kVizFrontMeters;
+        const double axis_max = (axis_arrow_sign_ >= 0.0) ? kVizFrontMeters : -back_m;
         publish(tunnel::makeAxisCurve(axis.field, T_W_fit, 0.0, axis_arrow_sign_,
-                                      fit_min, fit_max),
+                                      axis_min, axis_max),
                 header, "tunnel/estimated_axis");
       }
     } else if (tunnel_changed && !tunnel_active) {

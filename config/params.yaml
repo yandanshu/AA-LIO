@@ -1,99 +1,97 @@
 # ==============================================================================
-# COIN-BIEVR-LIORF-TUNNEL 主配置文件
-# 分层原则：
-#   1. 每个顶层节对应一个独立架构模块，职责单一、零隐式覆写；
-#   2. 传感器固有属性（话题、外参、量程、反射率量纲、IMU噪声、强度图像）放 sensor_configs/*.yaml；
-#   3. 所有离线采集工具参数独立置于离线运行脚本/CLI，不污染在线主配置。
+# AA-LIO Main Configuration
+# Sensor-specific settings (topics, extrinsics, range limits, IMU noise,
+# intensity projection) are placed in sensor_configs/*.yaml.
 # ==============================================================================
 
 # ------------------------------------------------------------------------------
-# 1. 前端点云预处理与采样
+# 1. Front-End Point Cloud Preprocessing & Sampling
 # ------------------------------------------------------------------------------
 preprocess:
-  downsample_resolution_m: 0.1      # 体素降采样分辨率 [m]
-  informed_sampling: true           # COIN 信息感知采样（300 细体素 + 粗体素）
+  downsample_resolution_m: 0.1      # Voxel downsampling resolution [m]
+  informed_sampling: true           # Information-aware sampling (300 fine voxels + coarse voxels)
 
 # ------------------------------------------------------------------------------
-# 2. 地图（BIEVR 高度/强度体素图 + 滑动局部立方体裁剪）
+# 2. Map (Bump-Image-Enhanced Voxel Map + Sliding Local Cube Cropping)
 # ------------------------------------------------------------------------------
 map:
   frame: "odom"
-  voxel_size_m: 0.5                 # 体素边长 [m]
-  pixel_size_m: 0.05                # 体素内高度图像素边长 [m]
-  normal_tolerance_deg: 3.0         # 触发重投影的法向变化阈值 [deg]
-  smooth: true                      # 高度图平滑
-  weighted: true                    # 加权像素更新
-  max_size: 1500000                 # 最大体素数上限
+  voxel_size_m: 0.5                 # Voxel edge length [m]
+  pixel_size_m: 0.05                # Height-image pixel size inside each voxel [m]
+  normal_tolerance_deg: 3.0         # Normal change threshold triggering reprojection [deg]
+  smooth: true                      # Height-image smoothing
+  weighted: true                    # Weighted pixel updates
+  max_size: 1500000                 # Maximum number of voxels
   local_cube:
-    enabled: true                   # 启用滑动局部地图裁剪
-    size_m: 400.0                   # 局部立方体边长 [m]
-    trigger_margin_m: 150.0         # 距边界小于此值时触发滑动 [m]
+    enabled: true                   # Enable sliding local map cropping
+    size_m: 400.0                   # Local cube edge length [m]
+    trigger_margin_m: 150.0         # Trigger shift when distance to boundary is below this [m]
 
 # ------------------------------------------------------------------------------
-# 3. 强度模态（COIN 光度残差）
+# 3. Intensity Modality (Photometric Residuals)
 # ------------------------------------------------------------------------------
 intensity:
   enabled: true
-  num_voxels: 100                   # 信息量最高的强度体素数量
-  photo_scale: 0.002                # 光度残差相对几何残差的权重系数
-  smooth: true                      # 体素强度图平滑
-  max_range_m: 30.0                 # 光度残差最大有效距离 [m]
+  num_voxels: 100                   # Number of most informative intensity voxels
+  photo_scale: 0.002                # Weight of photometric residuals relative to geometric residuals
+  smooth: true                      # Voxel intensity-image smoothing
+  max_range_m: 30.0                 # Maximum effective range for photometric residuals [m]
 
 # ------------------------------------------------------------------------------
-# 4. 前端配准通用参数（隧道外始终使用 baseline，隧道内由 tunnel.registration 接管）
+# 4. General Registration Parameters (Outside Tunnels)
 # ------------------------------------------------------------------------------
 registration:
-  huber_delta: 0.1                  # Huber 核阈值 [m]
+  huber_delta: 0.1                  # Huber kernel threshold [m]
   max_iterations: 20
 
 # ------------------------------------------------------------------------------
-# 5. IMU 通用参数与初始化（目标 2：初始化偏置归零；噪声可在 sensor_configs 覆写）
+# 5. IMU Parameters & Initialization (Noise can be overridden in sensor_configs)
 # ------------------------------------------------------------------------------
 imu:
   frame: "imu"
-  t_init_s: 0.2                     # 初始重力水平对齐采样时长 [s]
-  zero_initial_bias: true           # [目标2] true: 初始化时将 ba/bg 归零；false: 保留静态估计值
-  normalized: -1.0                  # <0 自动检测, 0 原始 m/s^2, >0 归一化 g
-  noise:                            # 车载 MEMS IMU 噪声量纲（参考 LIO-Livox，可在 sensor_configs 覆写）
+  t_init_s: 0.2                     # Static gravity alignment window [s]
+  zero_initial_bias: true           # true: initialize ba/bg to zero; false: keep static estimate
+  normalized: -1.0                  # <0: auto-detect, 0: raw m/s^2, >0: normalized g
+  noise:                            # Default MEMS IMU noise parameters
     acc_noise: 8.0e-2
     gyro_noise: 4.0e-3
     acc_bias_walk: 2.0e-4
     gyro_bias_walk: 2.0e-5
 
 # ------------------------------------------------------------------------------
-# 6. 后端优化（目标 1：LIORF ISAM2 因子图；保留 ceres 供消融对照）
+# 6. Back-End Optimization (Tightly-Coupled iSAM2 Factor Graph; Ceres kept for ablation)
 # ------------------------------------------------------------------------------
 backend:
   type: "liorf"                     # "liorf" | "ceres"
   liorf:
-    tight_coupling: true            # true: 紧耦合 BIEVR 残差融合 (1/N 点数归一化 + HessianFactor)
-    gravity_preserving: true        # true: 4-DoF 保重力投影 (零 LiDAR Roll/Pitch 力矩) | false: 6-DoF 紧耦合 (消融对照)
-    tight_frame_sigma_m: 0.05       # 严格 1/N 点数无关的帧级残差标准差 [m]（等于地图像素分辨率 0.05m，整帧总权重恒为 1/sigma^2）
-    tight_init_frames: 1            # 1: 第 0 帧直接进入 ISAM2 保持世界系重力严格竖直 (0,0,-g)；>=2: 多帧 MAP 初始化
-    reset_interval: 100             # ISAM2 周期重置间隔（帧），保留完整 15x15 (X,V,B) 联合边缘先验
-    prior_pose_sigma: 0.01          # 首帧规范自由度 (yaw, x, y, z) 先验标准差（紧耦合下首帧 roll/pitch 放开至 0.10 rad）
-    prior_velocity_sigma: 10.0      # 首帧速度先验标准差 [m/s]
-    prior_acc_bias_sigma: 0.01      # 首帧加速度计偏置先验 [m/s^2]（物理 MEMS 量纲，防止 ba 吸收初始倾角）
-    prior_gyro_bias_sigma: 0.005    # 首帧陀螺偏置先验 [rad/s]（物理 MEMS 量纲，防止 bg 吸收动态起步倾角并过冲）
-    prior_gyro_z_bias_sigma: 0.005  # 与 x/y 相同（完全各向同性）
-    lidar_covariance:               # 仅松耦合模式 (tight_coupling: false) 使用
+    tight_coupling: true            # true: tightly-coupled residual fusion (1/N normalized HessianFactor)
+    gravity_preserving: true        # true: 4-DoF gravity-preserving projection; false: 6-DoF tight coupling
+    tight_frame_sigma_m: 0.05       # Frame-level residual std [m] (matched to 0.05 m map pixel resolution)
+    tight_init_frames: 1            # 1: enter iSAM2 on frame 0 with vertical gravity; >=2: multi-frame MAP init
+    reset_interval: 100             # Periodic iSAM2 reset interval [frames] with 15x15 marginal prior
+    prior_pose_sigma: 0.01          # First-frame pose prior std (roll/pitch relaxed to 0.10 rad under tight coupling)
+    prior_velocity_sigma: 10.0      # First-frame velocity prior std [m/s]
+    prior_acc_bias_sigma: 0.01      # First-frame accelerometer bias prior std [m/s^2]
+    prior_gyro_bias_sigma: 0.005    # First-frame gyroscope bias prior std [rad/s]
+    prior_gyro_z_bias_sigma: 0.005  # Isotropic yaw-rate bias prior std [rad/s]
+    lidar_covariance:               # Used only in loosely-coupled mode (tight_coupling: false)
       surface_sigma_m: 0.7
       bearing_sigma_deg: 1.0
     failure_detection:
-      enabled: false                # 默认关闭启发式阈值重置（仅保留 NaN/Inf 数值安全兜底）
+      enabled: false                # Disable heuristic resets (NaN/Inf numerical safety guard remains active)
       max_velocity_m_s: 30.0
       max_acc_bias: 1.0
       max_gyro_bias: 1.0
-  ceres:                            # 仅当 backend.type == "ceres" 时生效（CB 原 10s 滑窗）
+  ceres:                            # Used only when backend.type == "ceres"
     window_s: 10.0
 
 # ------------------------------------------------------------------------------
-# 7. 隧道子系统（目标 3, 4, 5, 6, 7 统一收口，一键总开关 + 清晰子开关）
+# 7. Axis-Aware Tunnel Subsystem
 # ------------------------------------------------------------------------------
 tunnel:
-  enabled: true                     # 总开关：false 时完全退化为“无隧道模块”的纯前端+后端
+  enabled: true                     # Master switch: false disables all tunnel-specific modules
 
-  # [目标3] 隧道进出判别（classifier 在线推理 / profile 离线区间标定）
+  # Online tunnel determination (4-layer CNN + hysteresis state machine)
   switch:
     mode: "classifier"              # "classifier" | "profile"
     classifier:
@@ -102,45 +100,44 @@ tunnel:
       exit_probability: 0.3
       confirmation_frames: 10
 
-  # [目标4] 隧道轴向估计（锁定：坡度面 + 柱面网格采样 + 2参运动学场）
-  # 轴向半窗自动使用 sensor_configs 中 lidar.max_range_m，不在此单独配置。
+  # Local circular-arc tunnel axis estimation (slope plane + cylindrical grid sampling)
+  # Axial half-window automatically follows lidar.max_range_m from sensor_configs.
   axis:
     frame: "lidar"                  # "lidar" | "vehicle"
-    fit_on_slope_plane: true        # 在历史轨迹估计的坡度面内拟合（历史不足自动回退）
+    fit_on_slope_plane: true        # Fit 2-DoF circular arc in trajectory-derived local slope plane
     cylindrical_axial_spacing_m: 1.0
     cylindrical_angular_spacing_deg: 2.0
 
-  # [目标5] 隧道横截面语义滤波（沿运动学场曲率闭式展开 + 轴向窗截断）
-  # 投影/滤波轴向半窗与激光雷达最大量程一致，不在此单独配置。
+  # Curved cross-section dynamic point filtering (YOLO26 ONNX)
   semantic:
     enabled: true
     model_path: "../models/cross_section_seg.onnx"
-    filter_dilation_cells: 0        # 掩码膨胀格数（每格 0.1m），0 为精确掩码
-    curved_projection: true         # true: 沿运动学场曲率闭式圆弧展开 | false: 原点直线切向投影
-    max_curvature_inv_m: 0.02       # 曲率安全限幅 [1/m]（最小曲率半径 50m，防异常值外推）
+    filter_dilation_cells: 0        # Mask dilation in 0.1 m grid cells (0 = exact mask)
+    curved_projection: true         # true: curved circular-arc projection; false: straight tangent projection
+    max_curvature_inv_m: 0.02       # Curvature clamp [1/m] (min radius 50 m)
 
-  # [目标6] 隧道内配准分组归一化
+  # Axial-aware grouped weight normalization
   registration:
-    mode: 1                         # 0: baseline | 1: 有界守恒分组归一化（推荐默认） | 2: 历史对照
-    axial_angle_threshold_deg: 60.0 # 法向量与隧道轴夹角小于该阈值判为轴向约束
-    min_axial_points: 20            # 低于此轴向点数视为轴向退化，不做权重放大
-    max_axial_weight: 100000.0          # 轴向分组权重上限（保持总几何权重严格守恒于 N）
+    mode: 1                         # 0: baseline | 1: weight-conserving axial/non-axial grouping
+    axial_angle_threshold_deg: 60.0 # Points with normal-axis angle < threshold are classified as axial
+    min_axial_points: 20            # Minimum axial points required to apply weight normalization
+    max_axial_weight: 100000.0      # Upper bound on per-point axial weight (total weight conserved at N)
 
 # ------------------------------------------------------------------------------
-# 8. 调试、输出与可视化
+# 8. Debugging, Output & Visualization
 # ------------------------------------------------------------------------------
 debug:
   log: false
   dashboard: true
-  dashboard_ascii_path: ""          # 空表示自动查找配置目录旁的 bievr_ascii.txt
+  dashboard_ascii_path: ""          # Empty = auto-locate bievr_ascii.txt next to params.yaml
   timing: false
-  stage_timing_csv: true            # 输出每帧分阶段耗时 CSV（供 benchmark/ablation 分析）
+  stage_timing_csv: false           # Export per-frame stage timing CSV for benchmarking
   publish_all_clouds: false
-  publish_tunnel_viz: true          # 发布隧道可视化话题（无订阅者时零计算）
+  publish_tunnel_viz: true          # Publish tunnel visualization topics (zero cost when unsubscribed)
   trajectory_path: ""
   map_path: ""
 
 # ------------------------------------------------------------------------------
-# 9. 运行时并发控制
+# 9. Concurrency Control
 # ------------------------------------------------------------------------------
-max_num_threads: 0                  # 0 = 自动（TBB 全部核），>0 限制最大线程数
+max_num_threads: 0                  # 0 = auto (all TBB threads), >0 = cap thread count

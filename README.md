@@ -88,7 +88,7 @@ tar -xzf onnxruntime-linux-x64-1.19.2.tgz
 mkdir -p ~/aa_lio_ws/src && cd ~/aa_lio_ws/src
 git clone https://github.com/yandanshu/AA-LIO.git
 cd ~/aa_lio_ws
-catkin build -DCMAKE_BUILD_TYPE=Release \
+catkin build --cmake-args -DCMAKE_BUILD_TYPE=Release \
   -DONNXRUNTIME_ROOT=~/aa_lio_ws/.deps/onnxruntime-linux-x64-1.19.2
 source devel/setup.bash
 ```

@@ -109,7 +109,7 @@ inline void printConfigOverview(const Config& config) {
   auto yn = [](bool b) { return b ? "true" : "false"; };
 
   std::ostringstream os;
-  os << "============= COIN-BIEVR-LIORF-TUNNEL config =============\n";
+  os << "====================== AA-LIO config ======================\n";
   os << "topics:        pc=" << tc.pointcloud_topic << "  imu=" << tc.imu_topic << "\n";
   os << "threads:       "
      << (config.max_num_threads > 0 ? std::to_string(config.max_num_threads) : "auto") << "\n";

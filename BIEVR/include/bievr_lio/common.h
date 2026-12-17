@@ -258,6 +258,7 @@ struct TriangleList {
   std::vector<V3> points;
   V3 color = V3::Ones();
   double alpha = 0.5;
+  std::vector<Eigen::Vector4d> vertex_colors;  // Optional per-vertex RGBA; empty uses uniform color/alpha.
 };
 
 inline uint64_t ExpandBits(int32_t v) {
