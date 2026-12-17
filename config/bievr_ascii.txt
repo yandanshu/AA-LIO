@@ -1,6 +1,5 @@
-    ___    ___         __    ________
-   /   |  /   |       / /   /  _/ __ \
-  / /| | / /| |______/ /    / // / / /
- / ___ |/ ___ /_____/ /____/ // /_/ /
-/_/  |_/_/  |_|    /_____/___/\____/
-  Axis-Aware LiDAR-Inertial Odometry
+      ╭───────────╮
+     ╱  ╭───────╮  ╲     AA-LIO
+    │  ╱  ╭───╮  ╲  │    Axis-Aware LiDAR-Inertial Odometry
+    │ │  │  •  │  │ │    Dynamic & Degenerate Road Tunnels
+    ┴─┴──┴─────┴──┴─┴
