@@ -1,5 +1,8 @@
 # AA-LIO: Axis-Aware LiDAR-Inertial Odometry for Dynamic and Geometrically Degenerate Road Tunnels
 
+[![arXiv](https://img.shields.io/badge/arXiv-2612.26110-b31b1b.svg)](https://arxiv.org/abs/2612.26110)
+[![License](https://img.shields.io/badge/License-BSD_3--Clause-blue.svg)](LICENSE)
+
 Official implementation of **AA-LIO**, a real-time, pure-CPU LiDAR-Inertial Odometry system tailored for high-speed, geometrically degenerate, and traffic-dense road tunnels.
 
 
@@ -145,11 +148,11 @@ Training and ONNX export scripts for both neural modules are provided under `scr
 If you find AA-LIO useful in your research, please cite:
 
 ```bibtex
-@article{yan2027aalio,
+@article{yan2026aalio,
   title={{AA-LIO}: Axis-Aware LiDAR-Inertial Odometry for Dynamic and Geometrically Degenerate Road Tunnels},
   author={Yan, Danshu and Zhao, Zhiguo},
-  journal={IEEE Robotics and Automation Letters},
-  year={2027}
+  journal={arXiv preprint arXiv:2612.26110},
+  year={2026}
 }
 ```
 
