@@ -1,6 +1,7 @@
 # AA-LIO: Axis-Aware LiDAR-Inertial Odometry for Dynamic and Geometrically Degenerate Road Tunnels
 
 [![arXiv](https://img.shields.io/badge/arXiv-2612.26110-b31b1b.svg)](https://arxiv.org/abs/2612.26110)
+[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Models-FFD21E.svg)](https://huggingface.co/yandanshu/AA-LIO)
 [![License](https://img.shields.io/badge/License-BSD_3--Clause-blue.svg)](LICENSE)
 
 Official implementation of **AA-LIO**, a real-time, pure-CPU LiDAR-Inertial Odometry system tailored for high-speed, geometrically degenerate, and traffic-dense road tunnels.
