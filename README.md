@@ -115,7 +115,7 @@ roslaunch aa_lio_ros run_geode.launch \
 ```
 
 ### 2. HK-MEMS (Tunnel) Dataset
-Download the [HK-MEMS](https://github.com/RuanJY/HK-MEMS) tunnel sequences (`at1`, `ct1`–`ct3`, `et1`–`et4`, `ht1`–`ht3`, `wt1`–`wt3`) and run:
+Download the [HK-MEMS](https://github.com/RuanJY/HK_MEMS_Dataset) tunnel sequences (`at1`, `ct1`–`ct3`, `et1`–`et4`, `ht1`–`ht3`, `wt1`–`wt3`) and run:
 
 ```bash
 roslaunch aa_lio_ros run_hk_mems.launch \
@@ -159,7 +159,7 @@ If you find AA-LIO useful in your research, please cite:
 
 ## Acknowledgements
 
-AA-LIO builds upon the bump-image-enhanced voxel map and open-source codebase of [BIEVR-LIO](https://arxiv.org/abs/2604.14421) (ETH Zurich ASL), with intensity-extension reference from [COIN-BIEVR-unofficial](https://github.com/qiyu-lu/COIN-BIEVR-unofficial), and uses [GTSAM](https://gtsam.org/), [ONNX Runtime](https://onnxruntime.ai/), and [Ultralytics YOLO26](https://github.com/ultralytics/ultralytics). We also sincerely thank the authors of the [GEODE](https://github.com/PengYu-Team/GEODE_dataset) and [HK-MEMS](https://github.com/RuanJY/HK-MEMS) datasets for making their real-world road tunnel benchmarks publicly available.
+AA-LIO builds upon the bump-image-enhanced voxel map and open-source codebase of [BIEVR-LIO](https://arxiv.org/abs/2604.14421) (ETH Zurich ASL), with intensity-extension reference from [COIN-BIEVR-unofficial](https://github.com/qiyu-lu/COIN-BIEVR-unofficial), and uses [GTSAM](https://gtsam.org/), [ONNX Runtime](https://onnxruntime.ai/), and [Ultralytics YOLO26](https://github.com/ultralytics/ultralytics). We also sincerely thank the authors of the [HK-MEMS](https://github.com/RuanJY/HK_MEMS_Dataset) and [GEODE](https://github.com/PengYu-Team/GEODE_dataset) datasets for making their real-world road tunnel benchmarks publicly available.
 
 ## License
 
