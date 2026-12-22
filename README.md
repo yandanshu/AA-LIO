@@ -18,7 +18,7 @@ https://github.com/user-attachments/assets/049b97d5-8754-488f-b67a-d9be6759f972
 
 ## System Overview
 
-Built upon the bump-image-enhanced voxel map and intensity extension of [BIEVR-LIO](https://github.com/ethz-asl/BIEVR-LIO) / COIN-BIEVR, AA-LIO automatically activates an axis-aware tunnel branch upon entering a tunnel:
+Built upon the bump-image-enhanced voxel map and intensity extension of [BIEVR-LIO](https://github.com/ethz-asl/BIEVR-LIO) / [COIN-BIEVR](https://github.com/ethz-asl/COIN-BIEVR), AA-LIO automatically activates an axis-aware tunnel branch upon entering a tunnel:
 
 1. **Online Tunnel Determination**: Lightweight 4-layer CNN on dual-channel $32 \times 256$ spherical range images with a hysteresis state machine.
 2. **Local Circular-Arc Tunnel Axis Estimation**: Estimates a 2-DoF circular-arc axis $(\hat{\phi}, \hat{\kappa})$ in a trajectory-derived local slope plane using Huber-robust nonlinear least squares.
@@ -159,7 +159,7 @@ If you find AA-LIO useful in your research, please cite:
 
 ## Acknowledgements
 
-AA-LIO builds upon the bump-image-enhanced voxel map and open-source codebase of [BIEVR-LIO](https://github.com/ethz-asl/BIEVR-LIO) (ETH Zurich ASL), incorporates photometric intensity concepts from [COIN-LIO](https://github.com/ethz-asl/COIN-LIO) (with implementation reference from [COIN-BIEVR-unofficial](https://github.com/qiyu-lu/COIN-BIEVR-unofficial)), and uses [GTSAM](https://gtsam.org/), [ONNX Runtime](https://onnxruntime.ai/), and [Ultralytics YOLO26](https://github.com/ultralytics/ultralytics). We also sincerely thank the authors of the [HK-MEMS](https://github.com/RuanJY/HK_MEMS_Dataset) and [GEODE](https://github.com/PengYu-Team/GEODE_dataset) datasets for making their real-world road tunnel benchmarks publicly available.
+AA-LIO builds upon the bump-image-enhanced voxel map and intensity extension of [COIN-BIEVR](https://github.com/ethz-asl/COIN-BIEVR) (ETH Zurich ASL) and the open-source implementation of [COIN-BIEVR-unofficial](https://github.com/qiyu-lu/COIN-BIEVR-unofficial), and uses [GTSAM](https://gtsam.org/), [ONNX Runtime](https://onnxruntime.ai/), and [Ultralytics YOLO26](https://github.com/ultralytics/ultralytics). We also sincerely thank the authors of [HK-MEMS](https://github.com/RuanJY/HK_MEMS_Dataset) and [GEODE](https://github.com/PengYu-Team/GEODE_dataset) for providing these valuable open-source real-world road tunnel datasets.
 
 ## License
 
